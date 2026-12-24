@@ -108,7 +108,8 @@ h3{font-size:18px;margin:18px 0 0}
 .src{font-size:12px;opacity:.7}
 #card .b h2{margin:0}#card .b .map{min-height:44px}#card .b .hint{padding:2px 0;min-height:32px}
 .meals{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;font-size:14px}
-.meals li{background:#ffffff1f;border-radius:12px;padding:4px 12px}.meals img{display:block;width:88px;height:88px;object-fit:cover;border-radius:8px;margin:4px auto}
+.meals{align-items:flex-start}.meals li.shot{flex-basis:100%;background:none;padding:0}
+.meals li{background:#ffffff1f;border-radius:12px;padding:4px 12px}.meals img{display:block;width:96px;height:96px;object-fit:cover;border-radius:8px;margin:4px auto}
 .heart{width:96px;height:96px;border-radius:50%;background:var(--orange);color:var(--green);display:flex;align-items:center;justify-content:center;font-size:48px}
 .name{font-size:36px;font-weight:700;line-height:1.4}
 .confetti{position:relative;height:44px;flex:none}
@@ -140,7 +141,7 @@ const R=[
 // Well-known or main dishes (research/famous-meals.md). No photos without the restaurant's permission.
 const MEALS=[
 [['ساندويتش دجاج حار مقلي'],['برجر لحم']],
-[['وجبة ساين لحم'],['وجبة ساين دجاج'],['وجبة ساين دجاج حار']],
+[['وجبة ساين لحم','meals/sign.webp'],['وجبة ساين دجاج'],['وجبة ساين دجاج حار']],
 [['برجر واغيو كلاسيك'],['برجر دبليو بي جي'],['بيق دبليو']],
 [['كلوب ساندويتش'],['برجر لحم'],['برجر دجاج']],
 [['شاورما لحم'],['بروستد'],['شيش طاووق']],
@@ -186,7 +187,7 @@ const logo=(c='')=>`<img class="logo ${c}" src="logo.svg" alt="يلا">`;
 const num=n=>n.toLocaleString('ar-EG');
 const perPerson=x=>x.price?`${x.price} ر.س للشخص`:'';
 const mapLink=x=>x.map?`<a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(x.map)}" target="_blank" rel="noopener">شوف الصور والموقع</a>`:'';
-const meals=x=>x.meals?`<ul class="meals" aria-label="أطباقهم">${x.meals.map(([n,pic])=>`<li>${pic?`<img src="${pic}" alt="">`:''}${n}</li>`).join('')}</ul>`:'';
+const meals=x=>x.meals?`<ul class="meals" aria-label="أطباقهم">${x.meals.map(([n,pic])=>`<li${pic?' class="shot"':''}>${pic?`<img src="${pic}" alt="">`:''}${n}</li>`).join('')}</ul>`:'';
 const details=x=>`<h2 dir="auto">${x.name}</h2><p>${x.line&&x.meals?x.line+' · ':x.line?x.line+'<br>':''}${x.area}</p>${meals(x)}${x.price?`<p>${perPerson(x)}${x.extra?`<br>${x.extra}`:''}</p><p class="src">السعر من قوقل ماب ويختلف حسب الفرع</p>`:''}${mapLink(x)}`;
 // The swipe card. No photos yet, so the top shows the line icon.
 const card=k=>{const x=DATA[S.cat][k];return`<div class="stack"><div id="card" data-k="${k}"><div class="stamp yes" aria-hidden="true">تم!</div><div class="stamp no" aria-hidden="true">لا</div><div class="f"><div class="pic">${art(x)}</div><div class="info"><h2 dir="auto">${x.name}</h2><p>${x.area}${x.price?` · ${x.price} ر.س`:''}</p>${x.line?`<div class="pills"><span>${x.line}</span></div>`:''}<button class="hint" data-a="flip">اضغط للتفاصيل</button></div></div><div class="b">${details(x)}<button class="hint" data-a="flip">اضغط للرجوع</button></div></div></div>`};
