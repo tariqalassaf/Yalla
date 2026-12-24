@@ -1,45 +1,111 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>يلا: وش ناكل؟</title>
-<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;800&display=swap" rel="stylesheet">
+<title>يلا: وين الطلعة؟</title>
+<meta name="theme-color" content="#0F3D2E">
+<link rel="icon" href="app-icon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fff;--ink:#10231d;--line:#dfe6e3;--hot:#e8412c;color-scheme:light}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0d1a16;--ink:#eef5f2;--line:#294039;color-scheme:dark}}
-:root[data-theme=dark]{--bg:#0d1a16;--ink:#eef5f2;--line:#294039;color-scheme:dark}
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-*{box-sizing:inherit}body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.7 Alexandria,Tahoma,sans-serif}
-#app{max-width:420px;margin:auto;padding:24px}
-h1{font-size:3rem;line-height:1.35;margin:48px 0 8px;font-weight:800}h2{font-size:1.7rem;margin:12px 0}
+:root{--bg:#F4F1E8;--green:#0F3D2E;--green2:#1F8A5F;--light:#B7E4A8;--photo:#1A5241;--orange:#FF9F5A;--orange2:#D9742F;--pale:#FFF0E4;--faded:#D6D9D0;color-scheme:light}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--green);font:400 16px/1.7 'IBM Plex Sans Arabic',Tahoma,sans-serif;overflow-x:hidden;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+body::before,body::after{content:'';flex:none;height:20px;background:url(sadu-strip.svg) repeat-x center/auto 20px}
+#app{flex:1;display:flex;flex-direction:column;width:100%;max-width:420px;margin:0 auto;padding:16px 28px 20px}
+h1,h2,p{margin:0}
+h1{font-size:34px;font-weight:700;line-height:1.5;text-align:center}
+h2{font-size:28px;font-weight:700;line-height:1.5;text-align:center;margin:8px 0 12px}
 button,input{font:inherit;color:inherit}
-button{cursor:pointer;background:none;border:0;padding:12px;font-weight:600}
-input{width:100%;background:none;border:0;border-bottom:2px solid var(--ink);padding:12px 0;margin:8px 0}
-.go{display:block;width:100%;background:var(--hot);color:#fff;border-radius:99px;padding:16px;margin:16px 0 8px}
-.row{display:flex;justify-content:space-between;align-items:center;width:100%;border-bottom:1px solid var(--line);padding:16px 0;text-align:start;font-size:1.15rem}
-.code{font-size:3.4rem;font-weight:800;letter-spacing:.2em;text-align:center;direction:ltr;color:var(--hot)}
-#card{height:min(460px,58vh);margin:0 -12px;border-radius:20px;color:#fff;padding:24px;display:flex;flex-direction:column;position:relative;touch-action:none;user-select:none;transition:transform .25s}
-#card .e{font-size:9rem;margin:auto;line-height:1}#card h2,#card p{margin:0}
-.stamp{position:absolute;top:20px;right:20px;background:#fff;color:#10231d;border-radius:99px;padding:4px 18px;font-weight:800;opacity:0}
-.acts{display:flex;justify-content:center;gap:32px;margin-top:20px}
-.acts button{width:84px;height:84px;border-radius:50%;border:2px solid var(--line)}
-.acts .yes{background:var(--hot);border-color:var(--hot);color:#fff}
-#card .f,#card .b{flex:1;display:flex;flex-direction:column}#card .b{display:none;justify-content:center;gap:12px;text-align:center}#card.back .f{display:none}#card.back .b{display:flex}#card.back{animation:fl .35s}
+button{cursor:pointer;background:none;border:0;padding:8px 12px;font-weight:600;-webkit-tap-highlight-color:transparent}
+button:focus-visible,input:focus-visible{outline:3px solid var(--green2);outline-offset:3px}
+button:disabled{cursor:default}
+input{width:100%;height:64px;background:#fff;border:2px solid var(--faded);border-radius:18px;padding:0 18px;margin:8px 0;font-size:20px}
+.go,.alt{display:flex;align-items:center;justify-content:center;flex:none;width:100%;height:64px;border-radius:18px;font-size:22px;font-weight:700;margin-top:14px}
+.go{background:var(--green);color:#fff;box-shadow:0 6px 0 var(--green2)}
+.go:disabled{background:var(--faded);color:#4d6b5e;box-shadow:none}
+.go.orange{background:var(--orange);color:var(--green);box-shadow:0 6px 0 var(--orange2)}
+.alt{border:3px solid var(--green);margin-top:18px}
+.link{display:block;margin:12px auto 0;text-decoration:underline;text-underline-offset:5px;font-weight:400}
+.back{align-self:flex-start;padding-inline:0}
+.bottom{margin-top:auto;padding-top:20px}
+.center{text-align:center}
+.muted{color:#3f6455;font-size:14px}
+[role=alert]:not(:empty){background:var(--pale);border-radius:12px;padding:8px 14px;margin-top:14px;text-align:center}
+.net{background:var(--pale);border-radius:12px;padding:8px 14px;text-align:center;margin-bottom:8px}
+
+.logo{display:block;margin:0 auto;width:206px;height:auto}
+.logo.small{width:90px}
+.tiles{display:flex;justify-content:space-between;gap:12px;margin:auto 0;padding:24px 0}
+.tile{flex:1;max-width:100px;height:128px;border-radius:28px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:0;font-size:19px;box-shadow:0 10px 24px #0f3d2e14}
+.tile svg{width:42px;height:42px;color:var(--green2)}
+.tile[aria-pressed=true]{background:var(--green);color:#fff}
+.tile[aria-pressed=true] svg{color:var(--light)}
+.note{text-align:center;margin-top:8px}
+
+.row{display:flex;align-items:center;gap:14px;width:100%;background:#fff;border:3px solid transparent;border-radius:20px;padding:8px 12px;margin-top:8px;min-height:64px;box-shadow:0 8px 20px #0f3d2e0f}
+button.row{font-size:19px;text-align:start}
+.row svg{width:30px;height:30px;color:var(--green2)}
+.row.new{background:var(--pale);border-color:var(--orange)}
+.row.empty{justify-content:center;background:none;box-shadow:none;border:2px dashed var(--faded);color:#4d6b5e}
+.who{flex:1;font-weight:600;font-size:18px;min-width:0;overflow-wrap:anywhere}
+.ini{flex:none;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;background:var(--light)}
+.ini.c0{background:var(--green);color:#fff}.ini.c2{background:var(--green2);color:#fff}.ini.c3{background:var(--bg)}
+.badge{background:var(--orange);border-radius:99px;padding:0 14px;font-size:14px}
+.status{color:#17704c;font-size:14px}
+.kick{font-size:13px;text-decoration:underline;padding:8px 4px}
+.codecard{background:var(--green);color:#fff;border-radius:32px;padding:14px 20px 20px;text-align:center}
+.codecard span{opacity:.75;font-size:15px}
+.code{font-size:52px;font-weight:700;letter-spacing:.18em;direction:ltr;line-height:1.3}
+.share{width:100%;height:56px;border-radius:16px;background:var(--light);color:var(--green);font-size:18px}
+h3{font-size:18px;margin:18px 0 0}
+
+.top{display:flex;justify-content:space-between;align-items:center;font-weight:600}
+.top .logo{margin:0}
+.bar{height:8px;border-radius:99px;background:var(--faded);margin:8px 0 16px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--orange);border-radius:99px}
+.stack{position:relative}
+.stack.moving::before{content:'';position:absolute;inset:14px 16px -6px;border-radius:32px;background:var(--light);opacity:.65}
+#card{position:relative;background:var(--green);color:#fff;border-radius:32px;overflow:hidden;box-shadow:0 18px 40px #0f3d2e40;transition:transform .25s}
+.swipe #card{height:clamp(390px,calc(100dvh - 392px),500px);display:flex;flex-direction:column;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#card .f,#card .b{flex:1;display:flex;flex-direction:column;min-height:0}
+#card .b{display:none;justify-content:center;gap:12px;text-align:center;padding:20px;overflow:auto}
+#card.flipped .f{display:none}#card.flipped .b{display:flex}#card.flipped{animation:fl .35s}
 @keyframes fl{from{transform:rotateY(90deg)}}
-.dishes{display:flex;gap:8px;font-size:.8rem}.dishes div{flex:1;background:#ffffff22;border-radius:12px;padding:8px}.dishes span{display:block;font-size:2.8rem}
-#card .hint{opacity:.7;font-size:.8rem}.go.alt{background:none;color:var(--ink)}
-.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{border:2px solid var(--line);border-radius:99px;padding:8px 14px}.chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-.majlis{position:relative;height:230px;margin:-8px -12px 0;border-radius:24px 24px 0 0;overflow:hidden;background:linear-gradient(#0c1033,#3b2160 60%,#c2562f)}
-.majlis i{position:absolute;font-style:normal;line-height:1}.moon{width:38px;height:38px;border-radius:50%;box-shadow:-10px 8px 0 0 #ffe9ad;top:18px;right:40px}
-.stars{top:30px;left:20px;color:#fff;white-space:nowrap;animation:tw 2s infinite alternate}
-.dune{border-radius:50% 50% 0 0;height:110px;width:90%;bottom:-50px}.d1{background:#a8642a;right:-20%}.d2{background:#7c431d;left:-20%}
-.camel{font-size:2rem;bottom:52px;animation:walk 18s linear infinite}.palm{font-size:4rem;bottom:36px;left:10px}.tent{font-size:4.2rem;bottom:14px;right:30px}.fire{font-size:1.8rem;bottom:14px;right:115px;animation:tw .4s infinite alternate}
-.majlis .code{position:absolute;top:70px;width:100%;color:#ffe9ad}
-.sadu{height:16px;margin:0 -12px;background:repeating-linear-gradient(90deg,#a3161f 0 14px,#111 14px 18px,#fff 18px 22px,#111 22px 26px)}
+.pic{flex:1;min-height:110px;background:var(--photo);display:flex;align-items:center;justify-content:center;color:var(--light)}
+.pic svg{width:44%;max-width:150px;height:60%}
+.info{padding:14px 24px 10px}
+.info h2{text-align:start;margin:0}
+.info p{opacity:.85}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.pills span{border:1px solid #ffffff40;border-radius:99px;padding:0 12px;font-size:14px}
+.hint{font-size:14px;font-weight:400;color:#fff;opacity:.75;padding:8px 0;min-height:40px}
+.dishes{display:flex;gap:8px;font-size:13px}
+.dishes div{flex:1;background:#ffffff1f;border-radius:12px;padding:8px 4px}
+.dishes span{display:block;font-size:2.4rem}
+.stamp{position:absolute;top:24px;border-radius:16px;padding:4px 24px;font-size:30px;font-weight:700;opacity:0;z-index:1;color:var(--green)}
+.stamp.yes{left:24px;background:var(--orange);transform:rotate(-6deg)}
+.stamp.no{right:24px;background:#fff;transform:rotate(6deg)}
+.acts{display:flex;justify-content:center;gap:36px;margin-top:22px}
+.acts button{width:88px;height:88px;border-radius:50%;background:#fff;font-size:36px;line-height:1;box-shadow:0 6px 0 var(--faded)}
+.acts .yes{background:var(--orange);box-shadow:0 6px 0 var(--orange2)}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border:2px solid var(--faded);background:#fff;border-radius:99px;padding:8px 16px}
+.chips button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+.label{margin:16px 0 8px;font-weight:600}
+
+.win h1{font-size:54px}.win h1.close{font-size:40px;margin-bottom:8px}
+.win #card{margin:20px 0 4px;min-height:300px;display:flex;flex-direction:column;text-align:center}
+.win #card .f{align-items:center;justify-content:center;gap:12px;padding:24px}
+.heart{width:96px;height:96px;border-radius:50%;background:var(--orange);color:var(--green);display:flex;align-items:center;justify-content:center;font-size:48px}
+.name{font-size:36px;font-weight:700;line-height:1.4}
+.confetti{position:relative;height:44px;flex:none}
+.confetti i{position:absolute;width:10px;height:10px;border-radius:3px;background:var(--orange);animation:drop 1.2s ease-out both}
+.confetti i:nth-child(3n){background:var(--light);height:18px}
+.confetti i:nth-child(3n+1){background:var(--green2)}
+@keyframes drop{from{translate:0 -60px;opacity:0}}
 .pop{animation:pop .5s}@keyframes pop{0%{transform:scale(.5);opacity:0}70%{transform:scale(1.06)}}
-@keyframes walk{from{left:100%}to{left:-15%}}@keyframes tw{to{opacity:.5}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important}.camel{left:40%}}
-small{opacity:.7;display:block;margin-top:12px}
-.net{background:#fff3cd;color:#5c4400;border-radius:12px;padding:8px 14px;text-align:center}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body><main id="app"></main>
 <script>
 const CITIES={'الرياض':['العليا','الملقا','النخيل','السليمانية','حطين'],'جدة':['الروضة','الشاطئ','الحمراء','السلامة','الزهراء'],'الدمام':['الشاطئ','الفيصلية','الريان','المزروعية','النزهة']};
@@ -58,10 +124,10 @@ const R=[
 ['قصر الزيتون','🍽️','#1c1c3a','h',3,0,'مطعم فخم بجلسات راقية، للطلعات بس.',[['🥩','ستيك',160],['🍝','باستا ترفل',95],['🍮','حلا الشيف',55]],true],
 ['لؤلؤة البحر','🦞','#0b3550','l',3,1,'مأكولات بحرية فاخرة.',[['🦞','لوبستر',190],['🦪','محار',90],['🥗','سلطة روبيان',75]],true],
 ['سطح النجوم','🌟','#38204a','h',3,3,'عشا راقي بإطلالة عالية.',[['🥩','ريب آي',180],['🍝','ريزوتو',85],['🍰','كيكة الشوكولاتة',50]],true]];
-const GO={out:'🚗 بنطلع المطعم',app:'🛵 بنطلب توصيل'},BUDGET={0:'رخيص',1:'متوسط',2:'غالي',3:'فخم ✨',all:'ما تفرق'};
+const GO={out:'بنطلع المطعم',app:'بنطلب توصيل'},BUDGET={0:'رخيص',1:'متوسط',2:'غالي',3:'فخم',all:'ما تفرق'};
 const matches=()=>S.cat!='food'?DATA[S.cat].map((_,i)=>i):R.map((_,i)=>i).filter(i=>{const x=R[i],f=S.f;return(f.vibe=='all'||x[3]==f.vibe)&&(f.price=='all'||(f.price==3?x[4]==3:x[4]<=f.price&&x[4]>=f.price-1))&&!(f.go=='app'&&x[8])});
-const chips=(key,title,o)=>`<p>${title}</p><div class="chips">${Object.entries(o).map(([k,t])=>`<button data-a="set:${key}:${k}" aria-pressed="${S.f[key]==k}">${t}</button>`).join('')}</div>`;
-const VIBES={l:'🥗 خفيف ومنعش',h:'🍔 دسم ومزاج',all:'🎉 الاثنين، فاجئني'};
+const chips=(key,title,o)=>`<p class="label">${title}</p><div class="chips" role="group" aria-label="${title}">${Object.entries(o).map(([k,t])=>`<button data-a="set:${key}:${k}" aria-pressed="${S.f[key]==k}">${t}</button>`).join('')}</div>`;
+const VIBES={l:'خفيف ومنعش',h:'دسم ومزاج',all:'الاثنين، فاجئني'};
 const PRICE=['رخيص','متوسط','غالي شوي','فخم'];
 const btn=(a,t,c='')=>`<button class="${c}" data-a="${a}">${t}</button>`;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -77,9 +143,16 @@ const DATA={food:R,movie:[
 ['كارتنق','🏎️','#8c1d20','',"سباق",0,'الخسران يعزم.',[['👥','العدد','٢ إلى ١٠'],['⏱️','المدة','ساعة'],['💰','التكلفة','غالي']]],
 ['كشتة بر','🏜️','#8a5a14','',"برا",0,'شبة نار وشاهي.',[['👥','العدد','أي عدد'],['⏱️','المدة','ليلة'],['💰','التكلفة','رخيص']]],
 ['بلياردو','🎱','#0f4c3a','',"داخل صالة",0,'قعدة وسوالف.',[['👥','العدد','٢ إلى ٤'],['⏱️','المدة','ساعة'],['💰','التكلفة','رخيص']]]]};
-const CATS={food:'🍽️ مطعم',movie:'🎬 فلم',do:'🎳 طلعة ونشاط'};
-const place=x=>S.cat=='food'?`حي ${CITIES[S.city][x[5]]}، ${PRICE[x[4]]}`:x[4];
-const card=k=>{const x=DATA[S.cat][k];return`<div id="card" data-k="${k}" style="background:${x[2]}"><div class="stamp"></div><div class="f"><div class="e">${x[1]}</div><h2>${x[0]}</h2><p>${place(x)}</p>${x[8]?'<p>✨ فخم، ما يوصّل</p>':''}<p class="hint">اضغط البطاقة للتفاصيل ⟲</p></div><div class="b"><h2>${x[0]}</h2><p>${x[6]}</p><p>${place(x)}</p><div class="dishes">${x[7].map(d=>`<div><span>${d[0]}</span>${d[1]}<br>${d[2]}${S.cat=='food'?' ر.س':''}</div>`).join('')}</div><p class="hint">اضغط مرة ثانية للرجوع ⟲</p></div></div>`};
+const CATS={food:'مطعم',movie:'فلم',do:'طلعة'};
+const svg=d=>`<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const ICONS={food:svg('<path d="M11 5v13a6 6 0 0 0 12 0V5M17 5v38M37 43V5c-6 3-9 9-9 20h9"/>'),movie:svg('<rect x="5" y="9" width="38" height="30" rx="8"/><path d="M20 17l11 7-11 7z"/>'),do:svg('<path d="M24 43S9 29 9 19a15 15 0 0 1 30 0c0 10-15 24-15 24z"/><circle cx="24" cy="19" r="5"/>')};
+const logo=(c='')=>`<img class="logo ${c}" src="logo.svg" alt="يلا">`;
+const num=n=>n.toLocaleString('ar-EG');
+const place=x=>S.cat=='food'?`حي ${CITIES[S.city][x[5]]} · سعر ${PRICE[x[4]]}`:x[4];
+const sample='<span class="muted" style="color:inherit">مثال</span>';
+const details=x=>`<h2>${x[0]}</h2><p>${x[6]}</p><p>${place(x)}</p>${x[8]?'<p>فخم، ما يوصّل</p>':''}<div class="dishes">${x[7].map(d=>`<div><span aria-hidden="true">${d[0]}</span>${d[1]}<br>${d[2]}${S.cat=='food'?' ر.س':''}</div>`).join('')}</div>`;
+// The swipe card. No photos yet, so the top shows the line icon.
+const card=k=>{const x=DATA[S.cat][k];return`<div class="stack"><div id="card" data-k="${k}"><div class="stamp yes" aria-hidden="true">تم!</div><div class="stamp no" aria-hidden="true">لا</div><div class="f"><div class="pic">${ICONS[S.cat]}</div><div class="info"><h2>${x[0]}</h2><p>${place(x)}</p>${S.cat=='food'?`<div class="pills">${x[7].map(d=>`<span>${d[1]}</span>`).join('')}</div>`:''}<button class="hint" data-a="flip">مثال · اضغط للتفاصيل</button></div></div><div class="b">${details(x)}<button class="hint" data-a="flip">اضغط للرجوع</button></div></div></div>`};
 
 // --- Connection to Supabase. The publishable key is meant to be public. ---
 const API='https://uiqavkmzohbgduzgzewl.supabase.co/rest/v1/rpc/',KEY='sb_publishable_t8EM6NTSeE-5TU6qZQ2yqA_0vnV05rE';
@@ -92,38 +165,45 @@ const ERR={no_room:'ما لقينا هالقروب، تأكد من الكود.',
 const msg=e=>ERR[e.message]||'ما قدرنا نتصل، تأكد من النت.';
 const store={get(){try{return JSON.parse(localStorage.getItem('yalla'))}catch(e){return null}},set(v){try{v?localStorage.setItem('yalla',JSON.stringify(v)):localStorage.removeItem('yalla')}catch(e){}}};
 const app=document.getElementById('app');
-let S={screen:'home'},session=null,room=null,last='',version=0,offline=false,dragging=false,seen=null;const voted=new Set();
+let S={screen:'home'},pick='food',session=null,room=null,last='',version=0,offline=false,dragging=false,seen=null;const voted=new Set();
 const mine=()=>room.players.find(p=>p.id===room.me);
 const isHost=()=>mine().host;
 
 function view(){
- if(session&&!S.editing){if(!room)return`<h2>لحظة…</h2>${offline?'<p class="net">الاتصال ضعيف، نحاول مرة ثانية</p>':''}${btn('leave','رجوع')}`;return(offline?'<p class="net">الاتصال ضعيف، نحاول نرجع</p>':'')+roomView()}
+ if(session&&!S.editing){if(!room)return`${logo('small')}<h2>لحظة…</h2>${offline?'<p class="net">الاتصال ضعيف، نحاول مرة ثانية</p>':''}<div class="bottom">${btn('leave','رجوع','alt')}</div>`;return(offline?'<p class="net">الاتصال ضعيف، نحاول نرجع</p>':'')+roomView()}
+ const alert=`<p role="alert">${S.err||''}</p>`;
  switch(S.screen){
- case'new':case'joinS':return`${btn('home','رجوع')}<h2>${S.screen=='new'?'وش اسمك؟':'ادخل على ربعك'}</h2>${S.screen=='joinS'?`<input id="code" maxlength="5" placeholder="كود القروب" aria-label="كود القروب" value="${esc(S.code||'')}" autocapitalize="characters">`:''}<input id="nick" maxlength="14" placeholder="اسمك أو لقبك" aria-label="اسمك">${btn(S.screen=='new'?'create':'join','يلا','go')}<p role="alert">${S.err||''}</p>`;
- case'cats':return`<h2>وش ودّك تختار؟</h2>${Object.entries(CATS).map(([k,t])=>btn('cat:'+k,t,'row')).join('')}${S.editing?btn('cancel','رجوع'):''}`;
- case'city':return`<h2>أنت في أي مدينة؟</h2>${Object.keys(CITIES).map(c=>btn('city:'+c,c,'row')).join('')}<p role="alert">${S.err||''}</p>`;
- case'vibe':{const n=matches().length;return`<h2>ظبّط الطلعة</h2>${chips('go','طلعة ولا توصيل؟',GO)}${chips('vibe','خفيف ولا دسم؟ كلها حلوة 😋',VIBES)}${chips('price','كم الميزانية؟',Object.fromEntries(Object.entries(BUDGET).filter(([k])=>k!='3'||S.f.go=='out')))}${n?'':'<p role="status">ما فيه مطاعم بهالاختيارات، غيّر الميزانية أو الأكل.</p>'}<button class="go" data-a="ready" ${n?'':'disabled style="opacity:.4"'}>يلا</button>${btn('cities','غيّر المدينة')}<p role="alert">${S.err||''}</p>`}
- default:return`<h1>محتار؟ خلها علينا</h1><p>اجمع الربع، وكل واحد يسحب على كيفه، ونوقف أول ما تتفقون.</p>${btn('new','سوّ قروب 🎉','go')}${btn('joinS','عندي كود','row')}<p role="alert">${S.err||''}</p><small>نسخة تجريبية: المطاعم والخيارات مو حقيقية. نحفظ اسمك المستعار وتصويتك عشان تشتغل اللعبة.</small>`}}
+ case'new':case'joinS':return`${btn('home','→ رجوع','back')}${logo('small')}<h2>${S.screen=='new'?'وش اسمك؟':'ادخل على ربعك'}</h2>${S.screen=='joinS'?`<input id="code" maxlength="5" placeholder="كود القروب" aria-label="كود القروب" value="${esc(S.code||'')}" autocapitalize="characters" autocomplete="off">`:''}<input id="nick" maxlength="14" placeholder="اسمك أو لقبك" aria-label="اسمك" value="${esc(S.name||'')}">${alert}<div class="bottom">${btn(S.screen=='new'?'create':'join','يلا','go')}</div>`;
+ case'cats':return`${logo('small')}<h2>وش ودّك تختار؟</h2>${Object.entries(CATS).map(([k,t])=>btn('cat:'+k,ICONS[k]+t,'row')).join('')}${alert}${S.editing?`<div class="bottom">${btn('cancel','رجوع','alt')}</div>`:''}`;
+ case'city':return`${btn(S.editing?'edit':'new','→ رجوع','back')}${logo('small')}<h2>أنت في أي مدينة؟</h2>${Object.keys(CITIES).map(c=>btn('city:'+c,c,'row')).join('')}${alert}`;
+ case'vibe':{const n=matches().length;return`${logo('small')}<h2>ظبّط الطلعة</h2>${chips('go','طلعة ولا توصيل؟',GO)}${chips('vibe','خفيف ولا دسم؟ كلها حلوة',VIBES)}${chips('price','كم الميزانية؟',Object.fromEntries(Object.entries(BUDGET).filter(([k])=>k!='3'||S.f.go=='out')))}${n?'':'<p role="status" class="label">ما فيه مطاعم بهالاختيارات، غيّر الميزانية أو الأكل.</p>'}${alert}<div class="bottom"><button class="go" data-a="ready" ${n?'':'disabled'}>يلا</button>${btn('cities','غيّر المدينة','link')}</div>`}
+ default:return`${logo()}<h1>وين الطلعة؟</h1><p class="center">اجمع الشلّة، واسحبوا سوا<br>وأول ما تتفقون… خلاص!</p><div class="tiles" role="group" aria-label="وش تبون تختارون؟">${Object.entries(CATS).map(([k,t])=>`<button class="tile" data-a="pick:${k}" aria-pressed="${pick==k}">${ICONS[k]}${t}</button>`).join('')}</div>${btn('new','سوّ قروب','go')}${btn('joinS','عندي كود','alt')}<p class="muted note">بدون تحميل، أرسل الرابط للربع وبس</p>${alert}<p class="muted note" style="font-size:12px">نسخة تجريبية: المطاعم والخيارات مو حقيقية. نحفظ اسمك المستعار وتصويتك عشان تشتغل اللعبة.</p>`}}
 
 const voteKey=i=>room.code+':'+room.game+':'+room.round+':'+i;
 function roomView(){
  S.cat=room.cat;S.city=room.city;S.f=room.filters;
- const host=room.players.find(p=>p.host),leave=btn('leave','اطلع من القروب');
+ const host=room.players.find(p=>p.host),leave=btn('leave','اطلع من القروب','link');
  if(room.status=='lobby'){
   const fresh=id=>seen&&!seen.has(id);
   const here=room.players.filter(p=>!p.away).length;
-  return`<div class="majlis"><i class="moon"></i><i class="stars">✦　·　✧　　·　✦　·　✧</i><i class="dune d1"></i><i class="dune d2"></i><i class="camel">🐪</i><i class="palm">🌴</i><i class="tent">⛺</i><i class="fire">🔥</i><div class="code">${room.code}</div></div><div class="sadu"></div><h2>حيّاكم في المجلس</h2><p>${S.cat=='food'?GO[S.f.go]+'، '+S.city+'، '+VIBES[S.f.vibe]+'، الميزانية: '+BUDGET[S.f.price]:CATS[S.cat]}</p>
-  ${btn('copy',S.copied?'انتسخ الرابط ✓':'انسخ رابط الدعوة 🔗','row')}
-  <div aria-live="polite">${room.players.map(p=>`<div class="row${fresh(p.id)?' pop':''}"><span>☕ ${esc(p.name)}${p.id===room.me?' (أنت)':''}</span><small>${p.away?'غايب':p.host?'راعي القروب':'وصل، حيّاه!'}${isHost()&&p.id!==room.me?` <button data-a="kick:${p.id}">شيله</button>`:''}</small></div>`).join('')}</div>
-  ${isHost()?`<button class="go" data-a="start" ${here>1?'':'disabled style="opacity:.5"'}>${here>1?'ابدأ السحب':'ننتظر الربع…'}</button>${btn('edit','غيّر اختيارك')}`:`<p>ننتظر ${esc(host.name)} يبدأ…</p>`}${leave}`}
+  const newest=room.players[room.players.length-1];
+  const row=(p,i)=>`<div class="row${p===newest&&!p.host&&!p.away?' new':''}${fresh(p.id)?' pop':''}"><span class="ini c${i%4}" aria-hidden="true">${esc([...p.name][0])}</span><span class="who">${esc(p.name)}${p.id===room.me?' (أنت)':''}</span>${p.away?'<span class="muted">غايب</span>':p.host?'<span class="status">راعي القروب</span>':'<span class="badge">هنا</span>'}${isHost()&&p.id!==room.me?`<button class="kick" data-a="kick:${p.id}" aria-label="شيل ${esc(p.name)}">شيله</button>`:''}</div>`;
+  return`${logo('small')}<h2>حيّاكم في القروب</h2><div class="codecard"><span>كود القروب</span><div class="code">${room.code}</div>${btn('share',S.copied?'انتسخ الرابط ✓':'أرسل الرابط للربع','share')}</div>
+  <p class="muted center" style="margin-top:12px">${S.cat=='food'?GO[S.f.go]+'، '+S.city+'، '+VIBES[S.f.vibe]+'، الميزانية: '+BUDGET[S.f.price]:CATS[S.cat]}</p>
+  <h3>الربع (${num(room.players.length)})</h3><div aria-live="polite">${room.players.map(row).join('')}${here<2?'<div class="row empty">ننتظر الربع…</div>':''}</div>
+  <div class="bottom">${isHost()?`<button class="go" data-a="start" ${here>1?'':'disabled'}>ابدأ السحب</button>${btn('edit','غيّر الاختيارات','link')}`:`<p class="center">ننتظر ${esc(host.name)} يبدأ…</p>`}${leave}</div>`}
  if(room.status=='done'){const x=DATA[S.cat][room.winner];
-  return`<h2>${room.closest?'أقرب شي لكم 👇':'اتفقتوا! 🎉'}</h2>${card(room.winner)}<h2>${room.closest?'أكثر شي عجبكم':'كلكم تبون'} ${x[0]}، ${S.cat=='movie'?'يلا شغّلوه!':S.cat=='food'&&S.f.go=='app'?'يلا اطلبوا!':'يلا مشينا!'}</h2>${isHost()?btn('edit','اختر من جديد','go'):`<p>لو تبون جولة ثانية، ${esc(host.name)} يبدأها.</p>`}${leave}`}
- if(!mine().in_game)return`<h2>اللعبة بدأت 👀</h2><p>انتظر شوي، بتدخل معهم الجولة الجاية.</p>${leave}`;
+  const bits=top=>room.closest?'':`<div class="confetti" aria-hidden="true">${Array.from({length:14},(_,i)=>`<i style="left:${(i*37+(top?5:11))%97}%;top:${(i*53)%30}px;rotate:${(i*47)%180}deg;animation-delay:${i%5/10}s"></i>`).join('')}</div>`;
+  return`<div class="win center">${bits(true)}<h1 class="${room.closest?'close':''}">${room.closest?'أقرب شي لكم':'اتفقتوا!'}</h1><p>${room.closest?'أكثر شي عجبكم':'كلكم تبون'}</p><div id="card"><div class="f"><div class="heart" aria-hidden="true">♥&#xFE0E;</div><div class="name">${x[0]}</div>${sample}</div><div class="b">${details(x)}</div></div>${bits(false)}</div>
+  <div class="bottom">${btn('flip',S.cat=='movie'?'يلا شغّلوه!':S.cat=='food'&&S.f.go=='app'?'يلا اطلبوا!':'يلا مشينا!','go orange')}${isHost()?btn('edit','اختر من جديد','alt'):`<p class="center" style="margin-top:14px">لو تبون جولة ثانية، ${esc(host.name)} يبدأها.</p>`}${leave}</div>`}
+ if(!mine().in_game)return`${logo('small')}<h2>اللعبة بدأت</h2><p class="center">انتظر شوي، بتدخل معهم الجولة الجاية.</p><div class="bottom">${leave}</div>`;
  const left=room.queue.filter(i=>!voted.has(voteKey(i)));
  if(!left.includes(S.cur))S.cur=left[0];
  if(S.cur===undefined){const away=room.players.filter(p=>p.away&&p.in_game).map(p=>esc(p.name));
-  return`<h2>خلصت خياراتك 👌</h2><p>ننتظر الربع يخلصون…</p>${away.length?`<p>غايب: ${away.join('، ')}</p>`:''}${room.players.filter(p=>p.in_game&&!p.away).length<2?'<p>ما بقى إلا أنت. ننتظر واحد من الربع يرجع.</p>':''}${leave}`}
- return`<p>${room.round?'آخر جولة: أكثر خيارات عجبتكم':'يمين: تم. يسار: لا.'}</p>${card(S.cur)}<div class="acts">${btn('yes','تم ♥','yes')}${btn('no','لا ✕')}</div>${btn('flip','التفاصيل','go alt')}${leave}`}
+  return`${logo('small')}<h2>خلصت خياراتك</h2><p class="center">ننتظر الربع يخلصون…</p>${away.length?`<p class="center">غايب: ${away.join('، ')}</p>`:''}${room.players.filter(p=>p.in_game&&!p.away).length<2?'<p class="center">ما بقى إلا أنت. ننتظر واحد من الربع يرجع.</p>':''}<div class="bottom">${leave}</div>`}
+ // The database deals at most 10 cards, then 5 in the last round.
+ const total=Math.min(room.round?5:10,matches().length),at=Math.max(1,total-left.length+1);
+ return`<div class="swipe"><div class="top">${logo('small')}<span>${num(at)} من ${num(total)}</span></div><div class="bar" aria-hidden="true"><i style="width:${at/total*100}%"></i></div>${room.round?'<p class="center">آخر جولة: أكثر خيارات عجبتكم</p>':''}${card(S.cur)}<div class="acts"><button class="yes" data-a="yes" aria-label="تم">♥&#xFE0E;</button><button data-a="no" aria-label="لا">✕</button></div><p class="muted center" style="margin-top:14px">يمين: تم · يسار: لا</p>${leave}</div>`}
 
 // Redraws only when something visible changed, so a card never resets while you hold it.
 function draw(){
@@ -131,14 +211,18 @@ function draw(){
  const html=view();
  if(session&&room&&room.status=='lobby'){const ids=room.players.map(p=>p.id);setTimeout(()=>seen=new Set(ids),0)}
  const key=html.replace(/ pop/g,'');
- if(key===last)return;last=key;app.innerHTML=html;
+ if(key===last)return;last=key;
+ // Keep the keyboard on the same button or box after a redraw.
+ const f=document.activeElement,at=f&&app.contains(f)?(f.id?'#'+f.id:f.dataset.a?`[data-a="${f.dataset.a}"]`:''):'';
+ app.innerHTML=html;
+ if(at)app.querySelector(at)?.focus({preventScroll:true});
  const c=document.getElementById('card');if(!c)return;
  if(room.status=='swiping')drag();else c.onclick=flip}
-function flip(){document.getElementById('card')?.classList.toggle('back')}
-function drag(){const c=document.getElementById('card');if(!c)return;let x0=null,dx=0;const st=c.firstElementChild;
- c.onpointerdown=e=>{dragging=true;x0=e.clientX;dx=0;c.setPointerCapture(e.pointerId);c.style.transition='none'};
- c.onpointermove=e=>{if(x0===null)return;dx=e.clientX-x0;c.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`;st.textContent=dx>0?'تم':'لا';st.style.opacity=Math.min(Math.abs(dx)/90,1)};
- c.onpointerup=c.onpointercancel=e=>{if(x0===null)return;x0=null;dragging=false;c.style.transition='';if(e.type=='pointerup'&&Math.abs(dx)>90)swipe(dx>0);else{c.style.transform='';st.style.opacity=0;if(e.type=='pointerup'&&Math.abs(dx)<8)flip()}}}
+function flip(){const c=document.getElementById('card');if(!c)return;const held=c.contains(document.activeElement);c.classList.toggle('flipped');if(held)c.querySelector(c.classList.contains('flipped')?'.b button':'.f button')?.focus({preventScroll:true})}
+function drag(){const c=document.getElementById('card');if(!c)return;let x0=null,dx=0;const[yes,no]=c.querySelectorAll('.stamp'),stack=c.parentElement;
+ c.onpointerdown=e=>{if(e.target.closest('button'))return;dragging=true;x0=e.clientX;dx=0;c.setPointerCapture(e.pointerId);c.style.transition='none'};
+ c.onpointermove=e=>{if(x0===null)return;dx=e.clientX-x0;c.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`;stack.classList.toggle('moving',Math.abs(dx)>8);const o=Math.min(Math.abs(dx)/90,1);yes.style.opacity=dx>0?o:0;no.style.opacity=dx<0?o:0};
+ c.onpointerup=c.onpointercancel=e=>{if(x0===null)return;x0=null;dragging=false;c.style.transition='';if(e.type=='pointerup'&&Math.abs(dx)>90)swipe(dx>0);else{c.style.transform='';stack.classList.remove('moving');yes.style.opacity=no.style.opacity=0;if(e.type=='pointerup'&&Math.abs(dx)<8)flip()}}}
 
 function reset(err){session=null;room=null;seen=null;store.set(null);S={screen:'home',err}}
 function apply(state){room=state;offline=false;draw()}
@@ -160,7 +244,7 @@ function enter(data){session={code:data.code,token:data.token};store.set(session
 async function swipe(yes){
  if(S.busy||S.cur===undefined||!room||room.status!='swiping')return;S.busy=true;
  const item=S.cur,key=voteKey(item),args={p_game:room.game,p_round:room.round,p_item:item,p_yes:yes},c=document.getElementById('card');
- if(c)c.style.transform=`translateX(${yes?130:-130}%) rotate(${yes?15:-15}deg)`;
+ if(c){c.style.transform=`translateX(${yes?130:-130}%) rotate(${yes?15:-15}deg)`;c.querySelector(yes?'.stamp.yes':'.stamp.no').style.opacity=1;c.parentElement.classList.add('moving')}
  await new Promise(r=>setTimeout(r,180));
  voted.add(key);S.busy=false;last='';draw();
  const s=session;
@@ -174,6 +258,7 @@ async function save(){
   else await enter(await rpc('create_room',{p_name:S.name,...setup()}));
  }catch(e){S.err=msg(e);draw()}
  S.busy=false}
+function choose(cat){S.cat=cat;S.city='';S.f={go:'out',vibe:'all',price:'all'};if(cat=='movie')return save();S.screen='city';draw()}
 async function act(a){
  const[k,v,w]=a.split(':');S.err='';
  if(k=='home'){const code=S.code;S={screen:'home',code}}
@@ -183,11 +268,12 @@ async function act(a){
  else if(k=='yes'||k=='no')return swipe(k=='yes');
  else if(k=='create'||k=='join'){
   const name=document.getElementById('nick').value.trim();
-  if(k=='create'){if(!name){S.err='اكتب اسمك أول.'}else{S.name=name;S.screen='cats'}}
+  if(k=='create'){if(!name){S.err='اكتب اسمك أول.'}else{S.name=name;return choose(pick)}}
   else{const code=document.getElementById('code').value.trim().toUpperCase();S.code=code;
    if(!name||code.length!=5)S.err='اكتب الكود (٥ خانات) واسمك.';
    else{if(S.busy)return;S.busy=true;try{return await enter(await rpc('join_room',{p_code:code,p_name:name}))}catch(e){S.err=msg(e);S.busy=false}}}}
- else if(k=='cat'){S.cat=v;S.city='';S.f={go:'out',vibe:'all',price:'all'};if(v=='movie')return save();S.screen='city'}
+ else if(k=='cat')return choose(v);
+ else if(k=='pick')pick=v;
  else if(k=='city'){S.city=v;if(S.cat!='food')return save();S.screen='vibe'}
  else if(k=='set'){S.f={...S.f,[v]:w};if(S.f.go=='app'&&S.f.price=='3')S.f.price='all'}
  else if(k=='ready')return save();
@@ -195,7 +281,8 @@ async function act(a){
  else if(k=='cancel'){S={screen:'home'}}
  else if(k=='start')return call('start_game');
  else if(k=='kick')return call('remove_player',{p_player:v});
- else if(k=='copy'){const url=location.origin+location.pathname+'?r='+room.code;
+ else if(k=='share'){const url=location.origin+location.pathname+'?r='+room.code;
+  if(navigator.share){try{return await navigator.share({title:'يلا',text:'ادخل معنا القروب',url})}catch(e){if(e.name=='AbortError')return}}
   try{await navigator.clipboard.writeText(url);S.copied=true}catch(e){prompt('انسخ الرابط',url)}}
  else if(k=='leave'){const s=session;reset();draw();try{await rpc('leave_room',{p_code:s.code,p_token:s.token})}catch(e){}return}
  draw()}
