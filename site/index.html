@@ -74,7 +74,7 @@ h3{font-size:18px;margin:18px 0 0}
 #card{position:relative;background:var(--green);color:#fff;border-radius:32px;overflow:hidden;box-shadow:0 18px 40px #0f3d2e40;transition:transform .25s}
 .swipe #card{height:clamp(390px,calc(100dvh - 426px),500px);display:flex;flex-direction:column;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 #card .f,#card .b{flex:1;display:flex;flex-direction:column;min-height:0}
-#card .b{display:none;justify-content:center;gap:12px;text-align:center;padding:20px;overflow:auto}
+#card .b{display:none;justify-content:safe center;gap:6px;text-align:center;padding:12px 16px 4px;overflow:auto}
 #card.flipped .f{display:none}#card.flipped .b{display:flex}#card.flipped{animation:fl .35s}
 @keyframes fl{from{transform:rotateY(90deg)}}
 .pic{flex:1;min-height:110px;background:var(--photo);display:flex;align-items:center;justify-content:center;color:var(--light)}
@@ -106,6 +106,9 @@ h3{font-size:18px;margin:18px 0 0}
 .win #card .f{align-items:center;justify-content:center;gap:12px;padding:24px}
 .map{display:flex;align-items:center;justify-content:center;flex:none;min-height:48px;border-radius:14px;background:var(--light);color:var(--green);font-weight:700;text-decoration:none}
 .src{font-size:12px;opacity:.7}
+#card .b h2{margin:0}#card .b .map{min-height:44px}#card .b .hint{padding:2px 0;min-height:32px}
+.meals{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;font-size:14px}
+.meals li{background:#ffffff1f;border-radius:12px;padding:4px 12px}.meals img{display:block;width:88px;height:88px;object-fit:cover;border-radius:8px;margin:4px auto}
 .heart{width:96px;height:96px;border-radius:50%;background:var(--orange);color:var(--green);display:flex;align-items:center;justify-content:center;font-size:48px}
 .name{font-size:36px;font-weight:700;line-height:1.4}
 .confetti{position:relative;height:44px;flex:none}
@@ -134,6 +137,21 @@ const R=[
 ['شيبوتلي Chipotle','سدرة، غرناطة','l','مكسيكي','40 إلى 140','','Chipotle Riyadh'],
 ['بلنتي سلدز Plenty Sld’s','الإمام سعود، حطين','l','سلطات','20 إلى 60','','Plenty Sld\'s Riyadh'],
 ['مايسترو بيتزا','فروع كثيرة','h','بيتزا','40 إلى 120','','Maestro Pizza Riyadh']].map(([name,area,mood,line,price,extra,map])=>({name,area,mood,line,price,extra,map}));
+// Well-known or main dishes (research/famous-meals.md). No photos without the restaurant's permission.
+const MEALS=[
+[['ساندويتش دجاج حار مقلي'],['برجر لحم']],
+[['وجبة ساين لحم'],['وجبة ساين دجاج'],['وجبة ساين دجاج حار']],
+[['برجر واغيو كلاسيك'],['برجر دبليو بي جي'],['بيق دبليو']],
+[['كلوب ساندويتش'],['برجر لحم'],['برجر دجاج']],
+[['شاورما لحم'],['بروستد'],['شيش طاووق']],
+[['شاورما دجاج'],['شاورما لحم'],['عربي دجاج']],
+[['كبسة'],['مقلقل'],['مرقوق']],
+[['تشيكن فنقرز']],
+[['شاك برجر'],['دبل شاك برجر']],
+[['بوريتو'],['بول']],
+[['سلطة تشيبوتلي كيل']],
+[['كلاسيك رانشي هالبينو'],['بيبروني']]];
+MEALS.forEach((m,i)=>R[i].meals=m);
 const GO={out:'بنروح للمطعم',app:'بنطلب توصيل'},MOVIES=[
 ['العيون الساهرة','تشويق سعودي','R15'],
 ['Avengers: Doomsday','أبطال خارقين','PG15'],
@@ -168,7 +186,8 @@ const logo=(c='')=>`<img class="logo ${c}" src="logo.svg" alt="يلا">`;
 const num=n=>n.toLocaleString('ar-EG');
 const perPerson=x=>x.price?`${x.price} ر.س للشخص`:'';
 const mapLink=x=>x.map?`<a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(x.map)}" target="_blank" rel="noopener">شوف الصور والموقع</a>`:'';
-const details=x=>`<h2 dir="auto">${x.name}</h2>${x.line?`<p>${x.line}</p>`:''}<p>${x.area}</p>${x.price?`<p>${perPerson(x)}${x.extra?`<br>${x.extra}`:''}</p><p class="src">السعر من قوقل ماب ويختلف حسب الفرع</p>`:''}${mapLink(x)}`;
+const meals=x=>x.meals?`<ul class="meals" aria-label="أطباقهم">${x.meals.map(([n,pic])=>`<li>${pic?`<img src="${pic}" alt="">`:''}${n}</li>`).join('')}</ul>`:'';
+const details=x=>`<h2 dir="auto">${x.name}</h2><p>${x.line&&x.meals?x.line+' · ':x.line?x.line+'<br>':''}${x.area}</p>${meals(x)}${x.price?`<p>${perPerson(x)}${x.extra?`<br>${x.extra}`:''}</p><p class="src">السعر من قوقل ماب ويختلف حسب الفرع</p>`:''}${mapLink(x)}`;
 // The swipe card. No photos yet, so the top shows the line icon.
 const card=k=>{const x=DATA[S.cat][k];return`<div class="stack"><div id="card" data-k="${k}"><div class="stamp yes" aria-hidden="true">تم!</div><div class="stamp no" aria-hidden="true">لا</div><div class="f"><div class="pic">${art(x)}</div><div class="info"><h2 dir="auto">${x.name}</h2><p>${x.area}${x.price?` · ${x.price} ر.س`:''}</p>${x.line?`<div class="pills"><span>${x.line}</span></div>`:''}<button class="hint" data-a="flip">اضغط للتفاصيل</button></div></div><div class="b">${details(x)}<button class="hint" data-a="flip">اضغط للرجوع</button></div></div></div>`};
 
