@@ -75,6 +75,7 @@ h3{font-size:18px;margin:18px 0 0}
 @keyframes fl{from{transform:rotateY(90deg)}}
 .pic{flex:1;min-height:110px;background:var(--photo);display:flex;align-items:center;justify-content:center;color:var(--light)}
 .pic svg{width:44%;max-width:150px;height:60%}
+.brand{max-width:120px;max-height:120px;pointer-events:none}
 .info{padding:14px 24px 10px}
 .info h2{text-align:start;margin:0}
 .info p{opacity:.85}
@@ -147,6 +148,8 @@ const VIBES={l:'خفيف/صحي',h:'تدسيم',all:'عادي ما تفرق'};
 const btn=(a,t,c='')=>`<button class="${c}" data-a="${a}">${t}</button>`;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
 const DATA={food:R,movie:MOVIES,do:ACTS};
+const LOGOS={'سكشن بي Section B':'logos/section-b.png','القرية النجدية':'logos/najd-village.png'};
+const art=x=>LOGOS[x.name]?`<img class="brand" src="${LOGOS[x.name]}" alt="" draggable="false">`:ICONS[S.cat];
 const CATS={food:'مطعم',movie:'فلم',do:'طلعة'};
 const ASK={food:'محتارررين وين ناكل؟',movie:'محتارررين وش نشوف؟',do:'ما ندري وش نسوي'};
 const svg=d=>`<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
@@ -155,7 +158,7 @@ const logo=(c='')=>`<img class="logo ${c}" src="logo.svg" alt="يلا">`;
 const num=n=>n.toLocaleString('ar-EG');
 const details=x=>`<h2 dir="auto">${x.name}</h2>${x.line?`<p>${x.line}</p>`:''}<p>${x.area}</p>`;
 // The swipe card. No photos yet, so the top shows the line icon.
-const card=k=>{const x=DATA[S.cat][k];return`<div class="stack"><div id="card" data-k="${k}"><div class="stamp yes" aria-hidden="true">تم!</div><div class="stamp no" aria-hidden="true">لا</div><div class="f"><div class="pic">${ICONS[S.cat]}</div><div class="info"><h2 dir="auto">${x.name}</h2><p>${x.area}</p>${x.line?`<div class="pills"><span>${x.line}</span></div>`:''}<button class="hint" data-a="flip">اضغط للتفاصيل</button></div></div><div class="b">${details(x)}<button class="hint" data-a="flip">اضغط للرجوع</button></div></div></div>`};
+const card=k=>{const x=DATA[S.cat][k];return`<div class="stack"><div id="card" data-k="${k}"><div class="stamp yes" aria-hidden="true">تم!</div><div class="stamp no" aria-hidden="true">لا</div><div class="f"><div class="pic">${art(x)}</div><div class="info"><h2 dir="auto">${x.name}</h2><p>${x.area}</p>${x.line?`<div class="pills"><span>${x.line}</span></div>`:''}<button class="hint" data-a="flip">اضغط للتفاصيل</button></div></div><div class="b">${details(x)}<button class="hint" data-a="flip">اضغط للرجوع</button></div></div></div>`};
 
 // --- Connection to Supabase. The publishable key is meant to be public. ---
 const API='https://uiqavkmzohbgduzgzewl.supabase.co/rest/v1/rpc/',KEY='sb_publishable_t8EM6NTSeE-5TU6qZQ2yqA_0vnV05rE';
