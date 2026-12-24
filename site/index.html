@@ -36,8 +36,11 @@ input{width:100%;height:64px;background:#fff;border:2px solid var(--faded);borde
 
 .logo{display:block;margin:0 auto;width:206px;height:auto}
 .logo.small{width:90px}
-.tiles{display:flex;flex-direction:column;gap:10px;margin:auto 0;padding:20px 0}
-.warn{background:var(--pale);border:2px solid var(--orange);border-radius:16px;padding:8px 14px;margin:8px 0 12px;text-align:center;font-size:14px;font-weight:600}
+.tiles{display:flex;flex-direction:column;gap:10px;margin:0;padding:8px 0 16px}
+.warn{background:var(--pale);border:2px solid var(--orange);border-radius:18px;overflow:hidden;margin-top:12px;text-align:center}
+.warn::before{content:'';display:block;height:10px;background:repeating-linear-gradient(45deg,var(--orange) 0 10px,var(--green) 10px 20px)}
+.warn strong{display:block;font-size:19px;margin-top:6px}.warn p{font-size:14px;font-weight:600;padding:2px 10px 10px}
+.how{margin-top:auto;padding-top:22px;text-align:center;font-size:14px;font-weight:600}
 .tile{width:100%;min-height:68px;border-radius:22px;background:#fff;display:flex;align-items:center;gap:16px;padding:10px 20px;font-size:19px;text-align:start;box-shadow:0 10px 24px #0f3d2e14}
 .tile svg{flex:none;width:36px;height:36px;color:var(--green2)}
 .tile[aria-pressed=true]{background:var(--green);color:#fff}
@@ -65,10 +68,11 @@ h3{font-size:18px;margin:18px 0 0}
 .top .logo{margin:0}
 .bar{height:8px;border-radius:99px;background:var(--faded);margin:8px 0 16px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--orange);border-radius:99px}
+.tip{margin:-8px 0 8px;font-weight:600}
 .stack{position:relative}
 .stack.moving::before{content:'';position:absolute;inset:14px 16px -6px;border-radius:32px;background:var(--light);opacity:.65}
 #card{position:relative;background:var(--green);color:#fff;border-radius:32px;overflow:hidden;box-shadow:0 18px 40px #0f3d2e40;transition:transform .25s}
-.swipe #card{height:clamp(390px,calc(100dvh - 392px),500px);display:flex;flex-direction:column;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.swipe #card{height:clamp(390px,calc(100dvh - 426px),500px);display:flex;flex-direction:column;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 #card .f,#card .b{flex:1;display:flex;flex-direction:column;min-height:0}
 #card .b{display:none;justify-content:center;gap:12px;text-align:center;padding:20px;overflow:auto}
 #card.flipped .f{display:none}#card.flipped .b{display:flex}#card.flipped{animation:fl .35s}
@@ -152,7 +156,7 @@ const DATA={food:R,movie:MOVIES,do:ACTS};
 const LOGOS=Object.fromEntries(['section-b','sign','wbj','erleens','mama-noura','bait-al-shawarma','najd-village','raising-canes','shake-shack','chipotle','plenty-slds','maestro'].map((f,i)=>[R[i].name,`logos/${f}.png`]));
 const art=x=>LOGOS[x.name]?`<img class="brand" src="${LOGOS[x.name]}" alt="" draggable="false">`:ICONS[S.cat];
 const CATS={food:'مطعم',movie:'فلم',do:'طلعة'};
-const ASK={food:'محتارررين وين ناكل؟',movie:'محتارررين وش نشوف؟',do:'ما ندري وش نسوي'};
+const ASK={food:'ماندري وش ناكل',movie:'ماندري وش نتابع',do:'ماندري وش نسوي'};
 const svg=d=>`<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const ICONS={food:svg('<path d="M11 5v13a6 6 0 0 0 12 0V5M17 5v38M37 43V5c-6 3-9 9-9 20h9"/>'),movie:svg('<rect x="5" y="9" width="38" height="30" rx="8"/><path d="M20 17l11 7-11 7z"/>'),do:svg('<path d="M24 43S9 29 9 19a15 15 0 0 1 30 0c0 10-15 24-15 24z"/><circle cx="24" cy="19" r="5"/>')};
 const logo=(c='')=>`<img class="logo ${c}" src="logo.svg" alt="يلا">`;
@@ -180,11 +184,11 @@ function view(){
  if(session&&!S.editing){if(!room)return`${logo('small')}<h2>لحظة…</h2>${offline?'<p class="net">الاتصال ضعيف، نحاول مرة ثانية</p>':''}<div class="bottom">${btn('leave','رجوع','alt')}</div>`;return(offline?'<p class="net">الاتصال ضعيف، نحاول نرجع</p>':'')+roomView()}
  const alert=`<p role="alert">${S.err||''}</p>`;
  switch(S.screen){
- case'new':case'joinS':return`${btn('home','→ رجوع','back')}${logo('small')}<h2>${S.screen=='new'?'ارحب/ي، اسمك طال عمرك؟':'دخول الجلسة'}</h2>${S.screen=='joinS'?`<input id="code" maxlength="5" placeholder="كود الجلسة" aria-label="كود الجلسة" value="${esc(S.code||'')}" autocapitalize="characters" autocomplete="off">`:''}<input id="nick" maxlength="14" placeholder="اسمك أو لقبك" aria-label="اسمك" value="${esc(S.name||'')}">${alert}<div class="bottom">${btn(S.screen=='new'?'create':'join','يلا','go')}</div>`;
+ case'new':case'joinS':return`${btn('home','→ رجوع','back')}${logo('small')}<h2>${S.screen=='new'?'ارحب/ي':'دخول الجلسة'}</h2>${S.screen=='joinS'?`<input id="code" maxlength="5" placeholder="كود الجلسة" aria-label="كود الجلسة" value="${esc(S.code||'')}" autocapitalize="characters" autocomplete="off">`:''}<input id="nick" maxlength="14" placeholder="${S.screen=='new'?'اسمك طال عمرك؟':'اسمك أو لقبك'}" aria-label="اسمك" value="${esc(S.name||'')}">${alert}<div class="bottom">${btn(S.screen=='new'?'create':'join','يلا','go')}</div>`;
  case'cats':return`${logo('small')}<h2>وش ودّك تختار؟</h2>${Object.entries(CATS).map(([k,t])=>btn('cat:'+k,ICONS[k]+ASK[k],'row')).join('')}${alert}${S.editing?`<div class="bottom">${btn('cancel','رجوع','alt')}</div>`:''}`;
  case'city':return`${btn(S.editing?'edit':'new','→ رجوع','back')}${logo('small')}<h2>في أي مدينة؟</h2>${CITIES.map(c=>btn('city:'+c,c,'row')).join('')}${SOON.map(c=>`<button class="row" disabled>${c}<span class="muted">قريباً</span></button>`).join('')}${alert}`;
  case'vibe':{const n=matches().length;return`${logo('small')}<h2>اقتل الحيرة</h2>${chips('go','طلعة ولا توصيل؟',GO)}${chips('vibe','خفيف/صحي ولا تدسيم؟',VIBES)}${n?'':'<p role="status" class="label">ما فيه مطاعم بهالاختيارات، غيّروا الأكل.</p>'}${alert}<div class="bottom"><button class="go" data-a="ready" ${n?'':'disabled'}>يلا</button>${btn('cities','تغيير المدينة','link')}</div>`}
- default:return`${logo()}<h1>خلّوا الحيرة علينا</h1><p class="warn">تحذير كلمة بكيفكم او معكم قد تسبب نقص في الأكسجين، وزيادة في دقات القلب، لكل من يسمعها.</p><p class="center">كل واحد بالجلسة بتجيه خيارات. ما عليك من اللي معك، اختر اللي يناسبك أنت.<br>نصيحة: خلك أناني.</p><div class="tiles" role="group" aria-label="وش تبون تختارون؟">${Object.entries(CATS).map(([k,t])=>`<button class="tile" data-a="pick:${k}" aria-pressed="${pick==k}">${ICONS[k]}<span>${ASK[k]}</span></button>`).join('')}</div>${btn('new','جلسة جديدة','go')}${btn('joinS','عندي كود','alt')}<p class="muted note">بدون تحميل، رابط وبس</p>${alert}<p class="muted note" style="font-size:12px">نسخة تجريبية: تأكدوا من المكان قبل تطلعون. نحفظ اسمك المستعار وتصويتك عشان تشتغل اللعبة.</p>`}}
+ default:return`${logo()}<h1>خلّوا الحيرة علينا</h1><div class="warn" role="note"><strong>☢️ تحذير خطير ⚠️</strong><p>كلمة «بكيفكم» أو «معكم» تسبب نقص أكسجين<br>وزيادة دقات القلب لكل من يسمعها 🫀</p></div><p class="how">كلٍ تجيه خياراته، اختر اللي يعجبك وما عليك من أحد 👌</p><div class="tiles" role="group" aria-label="وش تبون تختارون؟">${Object.entries(CATS).map(([k,t])=>`<button class="tile" data-a="pick:${k}" aria-pressed="${pick==k}">${ICONS[k]}<span>${ASK[k]}</span></button>`).join('')}</div>${btn('new','جلسة جديدة','go')}${btn('joinS','عندي كود','alt')}<p class="muted note">بدون تحميل، رابط وبس</p>${alert}<p class="muted note" style="font-size:12px">نسخة تجريبية: تأكدوا من المكان قبل تطلعون. نحفظ اسمك المستعار وتصويتك عشان تشتغل اللعبة.</p>`}}
 
 const voteKey=i=>room.code+':'+room.game+':'+room.round+':'+i;
 function roomView(){
@@ -210,7 +214,7 @@ function roomView(){
   return`${logo('small')}<h2>خلصت خياراتك</h2><p class="center">ننتظر الباقين يخلصون…</p>${away.length?`<p class="center">غايب: ${away.join('، ')}</p>`:''}${room.players.filter(p=>p.in_game&&!p.away).length<2?'<p class="center">ما بقى غيرك، ننتظر أحد يرجع</p>':''}<div class="bottom">${leave}</div>`}
  // The database deals at most 10 cards, then 5 in the last round.
  const total=Math.min(room.round?5:10,matches().length),at=Math.max(1,total-left.length+1);
- return`<div class="swipe"><div class="top">${logo('small')}<span>${num(at)} من ${num(total)}</span></div><div class="bar" aria-hidden="true"><i style="width:${at/total*100}%"></i></div>${room.round?'<p class="center">آخر جولة: أكثر خيارات عجبتكم</p>':''}${card(S.cur)}<div class="acts"><button class="yes" data-a="yes" aria-label="تم">♥&#xFE0E;</button><button data-a="no" aria-label="لا">✕</button></div><p class="muted center" style="margin-top:14px">يمين: تم · يسار: لا</p>${leave}</div>`}
+ return`<div class="swipe"><div class="top">${logo('small')}<span>${num(at)} من ${num(total)}</span></div><div class="bar" aria-hidden="true"><i style="width:${at/total*100}%"></i></div><p class="center tip">${room.round?'آخر جولة: أكثر خيارات عجبتكم':'نصيحة: خلك أناني 😌'}</p>${card(S.cur)}<div class="acts"><button class="yes" data-a="yes" aria-label="تم">♥&#xFE0E;</button><button data-a="no" aria-label="لا">✕</button></div><p class="muted center" style="margin-top:14px">يمين: تم · يسار: لا</p>${leave}</div>`}
 
 // Redraws only when something visible changed, so a card never resets while you hold it.
 function draw(){
