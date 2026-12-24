@@ -1,0 +1,210 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>يلا: وش ناكل؟</title>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--ink:#10231d;--line:#dfe6e3;--hot:#e8412c;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0d1a16;--ink:#eef5f2;--line:#294039;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0d1a16;--ink:#eef5f2;--line:#294039;color-scheme:dark}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:inherit}body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.7 Alexandria,Tahoma,sans-serif}
+#app{max-width:420px;margin:auto;padding:24px}
+h1{font-size:3rem;line-height:1.35;margin:48px 0 8px;font-weight:800}h2{font-size:1.7rem;margin:12px 0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:12px;font-weight:600}
+input{width:100%;background:none;border:0;border-bottom:2px solid var(--ink);padding:12px 0;margin:8px 0}
+.go{display:block;width:100%;background:var(--hot);color:#fff;border-radius:99px;padding:16px;margin:16px 0 8px}
+.row{display:flex;justify-content:space-between;align-items:center;width:100%;border-bottom:1px solid var(--line);padding:16px 0;text-align:start;font-size:1.15rem}
+.code{font-size:3.4rem;font-weight:800;letter-spacing:.2em;text-align:center;direction:ltr;color:var(--hot)}
+#card{height:min(460px,58vh);margin:0 -12px;border-radius:20px;color:#fff;padding:24px;display:flex;flex-direction:column;position:relative;touch-action:none;user-select:none;transition:transform .25s}
+#card .e{font-size:9rem;margin:auto;line-height:1}#card h2,#card p{margin:0}
+.stamp{position:absolute;top:20px;right:20px;background:#fff;color:#10231d;border-radius:99px;padding:4px 18px;font-weight:800;opacity:0}
+.acts{display:flex;justify-content:center;gap:32px;margin-top:20px}
+.acts button{width:84px;height:84px;border-radius:50%;border:2px solid var(--line)}
+.acts .yes{background:var(--hot);border-color:var(--hot);color:#fff}
+#card .f,#card .b{flex:1;display:flex;flex-direction:column}#card .b{display:none;justify-content:center;gap:12px;text-align:center}#card.back .f{display:none}#card.back .b{display:flex}#card.back{animation:fl .35s}
+@keyframes fl{from{transform:rotateY(90deg)}}
+.dishes{display:flex;gap:8px;font-size:.8rem}.dishes div{flex:1;background:#ffffff22;border-radius:12px;padding:8px}.dishes span{display:block;font-size:2.8rem}
+#card .hint{opacity:.7;font-size:.8rem}.go.alt{background:none;color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{border:2px solid var(--line);border-radius:99px;padding:8px 14px}.chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.majlis{position:relative;height:230px;margin:-8px -12px 0;border-radius:24px 24px 0 0;overflow:hidden;background:linear-gradient(#0c1033,#3b2160 60%,#c2562f)}
+.majlis i{position:absolute;font-style:normal;line-height:1}.moon{width:38px;height:38px;border-radius:50%;box-shadow:-10px 8px 0 0 #ffe9ad;top:18px;right:40px}
+.stars{top:30px;left:20px;color:#fff;white-space:nowrap;animation:tw 2s infinite alternate}
+.dune{border-radius:50% 50% 0 0;height:110px;width:90%;bottom:-50px}.d1{background:#a8642a;right:-20%}.d2{background:#7c431d;left:-20%}
+.camel{font-size:2rem;bottom:52px;animation:walk 18s linear infinite}.palm{font-size:4rem;bottom:36px;left:10px}.tent{font-size:4.2rem;bottom:14px;right:30px}.fire{font-size:1.8rem;bottom:14px;right:115px;animation:tw .4s infinite alternate}
+.majlis .code{position:absolute;top:70px;width:100%;color:#ffe9ad}
+.sadu{height:16px;margin:0 -12px;background:repeating-linear-gradient(90deg,#a3161f 0 14px,#111 14px 18px,#fff 18px 22px,#111 22px 26px)}
+.pop{animation:pop .5s}@keyframes pop{0%{transform:scale(.5);opacity:0}70%{transform:scale(1.06)}}
+@keyframes walk{from{left:100%}to{left:-15%}}@keyframes tw{to{opacity:.5}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.camel{left:40%}}
+small{opacity:.7;display:block;margin-top:12px}
+.net{background:#fff3cd;color:#5c4400;border-radius:12px;padding:8px 14px;text-align:center}
+</style></head><body><main id="app"></main>
+<script>
+const CITIES={'الرياض':['العليا','الملقا','النخيل','السليمانية','حطين'],'جدة':['الروضة','الشاطئ','الحمراء','السلامة','الزهراء'],'الدمام':['الشاطئ','الفيصلية','الريان','المزروعية','النزهة']};
+// Sample restaurants: name, emoji, colour, mood, price, area, description, dishes. The real list replaces this.
+const R=[
+['برجر الحارة','🍔','#7a2318','h',0,0,'برجر على الفحم وصوص البيت.',[['🍔','برجر لحم',24],['🍟','بطاطس بالجبن',14],['🥤','ميلك شيك',18]]],
+['مندي الدار','🍗','#8a4b0f','h',1,1,'مندي على أصوله وجلسات عائلية.',[['🍗','مندي دجاج',32],['🍖','مندي لحم',65],['🥗','سلطة حارة',8]]],
+['كبسة أمي','🍛','#6b3a12','h',0,2,'طعم البيت وصحون تكفي الجميع.',[['🍛','كبسة دجاج',28],['🥣','جريش',16],['🍮','محلبية',10]]],
+['بيتزا الحطب','🍕','#8c1d40','h',1,3,'عجينة طازجة من فرن حطب.',[['🍕','مارغريتا',38],['🍝','باستا',42],['🍰','تيراميسو',24]]],
+['ركن السعادة','🧇','#3d2b56','h',1,4,'حلا وقهوة وقعدة حلوة.',[['🧇','وافل',29],['🍰','كيكة',26],['☕','لاتيه',18]]],
+['خضرة وبركة','🥗','#14523f','l',1,0,'سلطات وأطباق طازجة تشبّع.',[['🥗','سلطة كينوا',34],['🥑','توست أفوكادو',29],['🥤','عصير أخضر',19]]],
+['سوشي الموج','🍣','#0f4c6b','l',2,1,'سوشي طازج وأطباق خفيفة.',[['🍣','سلمون رول',44],['🥟','جيوزا',28],['🍵','شاي أخضر',9]]],
+['مشاوي النخلة','🍢','#5b4a0e','l',1,2,'مشاوي على الفحم مع خضار.',[['🍢','شيش طاووق',36],['🥙','تبولة',16],['🫓','حمص وخبز',14]]],
+['بحر وليمون','🐟','#12606a','l',2,3,'سمك مشوي وأكل البحر.',[['🐟','سمك مشوي',70],['🦐','روبيان',62],['🍲','شوربة بحرية',24]]],
+['فطور الديرة','🍳','#2f5d1e','l',0,4,'فول وشكشوكة وخبز حار.',[['🍳','شكشوكة',18],['🫘','فول',10],['🫖','شاي كرك',5]]],
+['قصر الزيتون','🍽️','#1c1c3a','h',3,0,'مطعم فخم بجلسات راقية، للطلعات بس.',[['🥩','ستيك',160],['🍝','باستا ترفل',95],['🍮','حلا الشيف',55]],true],
+['لؤلؤة البحر','🦞','#0b3550','l',3,1,'مأكولات بحرية فاخرة.',[['🦞','لوبستر',190],['🦪','محار',90],['🥗','سلطة روبيان',75]],true],
+['سطح النجوم','🌟','#38204a','h',3,3,'عشا راقي بإطلالة عالية.',[['🥩','ريب آي',180],['🍝','ريزوتو',85],['🍰','كيكة الشوكولاتة',50]],true]];
+const GO={out:'🚗 بنطلع المطعم',app:'🛵 بنطلب توصيل'},BUDGET={0:'رخيص',1:'متوسط',2:'غالي',3:'فخم ✨',all:'ما تفرق'};
+const matches=()=>S.cat!='food'?DATA[S.cat].map((_,i)=>i):R.map((_,i)=>i).filter(i=>{const x=R[i],f=S.f;return(f.vibe=='all'||x[3]==f.vibe)&&(f.price=='all'||(f.price==3?x[4]==3:x[4]<=f.price&&x[4]>=f.price-1))&&!(f.go=='app'&&x[8])});
+const chips=(key,title,o)=>`<p>${title}</p><div class="chips">${Object.entries(o).map(([k,t])=>`<button data-a="set:${key}:${k}" aria-pressed="${S.f[key]==k}">${t}</button>`).join('')}</div>`;
+const VIBES={l:'🥗 خفيف ومنعش',h:'🍔 دسم ومزاج',all:'🎉 الاثنين، فاجئني'};
+const PRICE=['رخيص','متوسط','غالي شوي','فخم'];
+const btn=(a,t,c='')=>`<button class="${c}" data-a="${a}">${t}</button>`;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+// Each category is just a list. For movies and activities, field 4 is a short caption.
+const DATA={food:R,movie:[
+['مهمة في الفضاء','🚀','#1f2a6b','',"مغامرة وخيال علمي",0,'طاقم يحاول يرجع للأرض.',[['🎭','النوع','أكشن'],['⏱️','المدة','ساعتين'],['👨‍👩‍👧','يناسب','الكبار']]],
+['عرس ملخبط','😂','#8a1f5c','',"كوميدي",0,'كل شي يخرب ليلة العرس.',[['🎭','النوع','ضحك'],['⏱️','المدة','ساعة ونص'],['👨‍👩‍👧','يناسب','العائلة']]],
+['آخر دليل','🔍','#2b3440','',"غموض",0,'محقق وقضية ما لها حل.',[['🎭','النوع','تشويق'],['⏱️','المدة','ساعتين'],['👨‍👩‍👧','يناسب','الكبار']]],
+['وادي التنانين','🐉','#14523f','',"أنيميشن",0,'طفلة تصاحب تنين صغير.',[['🎭','النوع','كرتون'],['⏱️','المدة','ساعة ونص'],['👨‍👩‍👧','يناسب','الكل']]],
+['البيت الساكت','👻','#3a1620','',"رعب",0,'بيت قديم وأصوات بالليل.',[['🎭','النوع','رعب'],['⏱️','المدة','ساعة ونص'],['👨‍👩‍👧','يناسب','الكبار']]]],do:[
+['بولينق','🎳','#4b2a7a','',"داخل صالة",0,'تحدي سهل للكل.',[['👥','العدد','٢ إلى ٨'],['⏱️','المدة','ساعة'],['💰','التكلفة','متوسط']]],
+['غرفة الهروب','🗝️','#5b3a10','',"داخل صالة",0,'حلوا الألغاز قبل ينتهي الوقت.',[['👥','العدد','٢ إلى ٦'],['⏱️','المدة','ساعة'],['💰','التكلفة','متوسط']]],
+['كارتنق','🏎️','#8c1d20','',"سباق",0,'الخسران يعزم.',[['👥','العدد','٢ إلى ١٠'],['⏱️','المدة','ساعة'],['💰','التكلفة','غالي']]],
+['كشتة بر','🏜️','#8a5a14','',"برا",0,'شبة نار وشاهي.',[['👥','العدد','أي عدد'],['⏱️','المدة','ليلة'],['💰','التكلفة','رخيص']]],
+['بلياردو','🎱','#0f4c3a','',"داخل صالة",0,'قعدة وسوالف.',[['👥','العدد','٢ إلى ٤'],['⏱️','المدة','ساعة'],['💰','التكلفة','رخيص']]]]};
+const CATS={food:'🍽️ مطعم',movie:'🎬 فلم',do:'🎳 طلعة ونشاط'};
+const place=x=>S.cat=='food'?`حي ${CITIES[S.city][x[5]]}، ${PRICE[x[4]]}`:x[4];
+const card=k=>{const x=DATA[S.cat][k];return`<div id="card" data-k="${k}" style="background:${x[2]}"><div class="stamp"></div><div class="f"><div class="e">${x[1]}</div><h2>${x[0]}</h2><p>${place(x)}</p>${x[8]?'<p>✨ فخم، ما يوصّل</p>':''}<p class="hint">اضغط البطاقة للتفاصيل ⟲</p></div><div class="b"><h2>${x[0]}</h2><p>${x[6]}</p><p>${place(x)}</p><div class="dishes">${x[7].map(d=>`<div><span>${d[0]}</span>${d[1]}<br>${d[2]}${S.cat=='food'?' ر.س':''}</div>`).join('')}</div><p class="hint">اضغط مرة ثانية للرجوع ⟲</p></div></div>`};
+
+// --- Connection to Supabase. The publishable key is meant to be public. ---
+const API='https://uiqavkmzohbgduzgzewl.supabase.co/rest/v1/rpc/',KEY='sb_publishable_t8EM6NTSeE-5TU6qZQ2yqA_0vnV05rE';
+async function rpc(fn,args){
+ const res=await fetch(API+fn,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(args)});
+ const text=await res.text(),data=text?JSON.parse(text):null;
+ if(!res.ok){const e=new Error((data&&data.message)||'net');e.server=res.status<500;throw e}
+ return data}
+const ERR={no_room:'ما لقينا هالقروب، تأكد من الكود.',name_taken:'الاسم مأخوذ، جرّب غيره.',room_full:'القروب مليان.',need_two:'لازم اثنين على الأقل.',bad_input:'تأكد من الاسم والاختيارات.',not_in_room:'طلعت من القروب.',busy:'الضغط كبير، جرّب بعد شوي.'};
+const msg=e=>ERR[e.message]||'ما قدرنا نتصل، تأكد من النت.';
+const store={get(){try{return JSON.parse(localStorage.getItem('yalla'))}catch(e){return null}},set(v){try{v?localStorage.setItem('yalla',JSON.stringify(v)):localStorage.removeItem('yalla')}catch(e){}}};
+const app=document.getElementById('app');
+let S={screen:'home'},session=null,room=null,last='',version=0,offline=false,dragging=false,seen=null;const voted=new Set();
+const mine=()=>room.players.find(p=>p.id===room.me);
+const isHost=()=>mine().host;
+
+function view(){
+ if(session&&!S.editing){if(!room)return`<h2>لحظة…</h2>${offline?'<p class="net">الاتصال ضعيف، نحاول مرة ثانية</p>':''}${btn('leave','رجوع')}`;return(offline?'<p class="net">الاتصال ضعيف، نحاول نرجع</p>':'')+roomView()}
+ switch(S.screen){
+ case'new':case'joinS':return`${btn('home','رجوع')}<h2>${S.screen=='new'?'وش اسمك؟':'ادخل على ربعك'}</h2>${S.screen=='joinS'?`<input id="code" maxlength="5" placeholder="كود القروب" aria-label="كود القروب" value="${esc(S.code||'')}" autocapitalize="characters">`:''}<input id="nick" maxlength="14" placeholder="اسمك أو لقبك" aria-label="اسمك">${btn(S.screen=='new'?'create':'join','يلا','go')}<p role="alert">${S.err||''}</p>`;
+ case'cats':return`<h2>وش ودّك تختار؟</h2>${Object.entries(CATS).map(([k,t])=>btn('cat:'+k,t,'row')).join('')}${S.editing?btn('cancel','رجوع'):''}`;
+ case'city':return`<h2>أنت في أي مدينة؟</h2>${Object.keys(CITIES).map(c=>btn('city:'+c,c,'row')).join('')}<p role="alert">${S.err||''}</p>`;
+ case'vibe':{const n=matches().length;return`<h2>ظبّط الطلعة</h2>${chips('go','طلعة ولا توصيل؟',GO)}${chips('vibe','خفيف ولا دسم؟ كلها حلوة 😋',VIBES)}${chips('price','كم الميزانية؟',Object.fromEntries(Object.entries(BUDGET).filter(([k])=>k!='3'||S.f.go=='out')))}${n?'':'<p role="status">ما فيه مطاعم بهالاختيارات، غيّر الميزانية أو الأكل.</p>'}<button class="go" data-a="ready" ${n?'':'disabled style="opacity:.4"'}>يلا</button>${btn('cities','غيّر المدينة')}<p role="alert">${S.err||''}</p>`}
+ default:return`<h1>محتار؟ خلها علينا</h1><p>اجمع الربع، وكل واحد يسحب على كيفه، ونوقف أول ما تتفقون.</p>${btn('new','سوّ قروب','go')}${btn('joinS','عندي كود','row')}<p role="alert">${S.err||''}</p><small>نسخة تجريبية: المطاعم والخيارات مو حقيقية. نحفظ اسمك المستعار وتصويتك عشان تشتغل اللعبة.</small>`}}
+
+const voteKey=i=>room.code+':'+room.game+':'+room.round+':'+i;
+function roomView(){
+ S.cat=room.cat;S.city=room.city;S.f=room.filters;
+ const host=room.players.find(p=>p.host),leave=btn('leave','اطلع من القروب');
+ if(room.status=='lobby'){
+  const fresh=id=>seen&&!seen.has(id);
+  const here=room.players.filter(p=>!p.away).length;
+  return`<div class="majlis"><i class="moon"></i><i class="stars">✦　·　✧　　·　✦　·　✧</i><i class="dune d1"></i><i class="dune d2"></i><i class="camel">🐪</i><i class="palm">🌴</i><i class="tent">⛺</i><i class="fire">🔥</i><div class="code">${room.code}</div></div><div class="sadu"></div><h2>حيّاكم في المجلس</h2><p>${S.cat=='food'?GO[S.f.go]+'، '+S.city+'، '+VIBES[S.f.vibe]+'، الميزانية: '+BUDGET[S.f.price]:CATS[S.cat]}</p>
+  ${btn('copy',S.copied?'انتسخ الرابط ✓':'انسخ رابط الدعوة 🔗','row')}
+  <div aria-live="polite">${room.players.map(p=>`<div class="row${fresh(p.id)?' pop':''}"><span>☕ ${esc(p.name)}${p.id===room.me?' (أنت)':''}</span><small>${p.away?'غايب':p.host?'راعي القروب':'وصل، حيّاه!'}${isHost()&&p.id!==room.me?` <button data-a="kick:${p.id}">شيله</button>`:''}</small></div>`).join('')}</div>
+  ${isHost()?`<button class="go" data-a="start" ${here>1?'':'disabled style="opacity:.5"'}>${here>1?'ابدأ السحب':'ننتظر الربع…'}</button>${btn('edit','غيّر اختيارك')}`:`<p>ننتظر ${esc(host.name)} يبدأ…</p>`}${leave}`}
+ if(room.status=='done'){const x=DATA[S.cat][room.winner];
+  return`<h2>${room.closest?'أقرب شي لكم 👇':'اتفقتوا! 🎉'}</h2>${card(room.winner)}<h2>${room.closest?'أكثر شي عجبكم':'كلكم تبون'} ${x[0]}، ${S.cat=='movie'?'يلا شغّلوه!':S.cat=='food'&&S.f.go=='app'?'يلا اطلبوا!':'يلا مشينا!'}</h2>${isHost()?btn('edit','اختر من جديد','go'):`<p>لو تبون جولة ثانية، ${esc(host.name)} يبدأها.</p>`}${leave}`}
+ if(!mine().in_game)return`<h2>اللعبة بدأت 👀</h2><p>انتظر شوي، بتدخل معهم الجولة الجاية.</p>${leave}`;
+ const left=room.queue.filter(i=>!voted.has(voteKey(i)));
+ if(!left.includes(S.cur))S.cur=left[0];
+ if(S.cur===undefined){const away=room.players.filter(p=>p.away&&p.in_game).map(p=>esc(p.name));
+  return`<h2>خلصت خياراتك 👌</h2><p>ننتظر الربع يخلصون…</p>${away.length?`<p>غايب: ${away.join('، ')}</p>`:''}${room.players.filter(p=>p.in_game&&!p.away).length<2?'<p>ما بقى إلا أنت. ننتظر واحد من الربع يرجع.</p>':''}${leave}`}
+ return`<p>${room.round?'آخر جولة: أكثر خيارات عجبتكم':'يمين: تم. يسار: لا.'}</p>${card(S.cur)}<div class="acts">${btn('yes','تم ♥','yes')}${btn('no','لا ✕')}</div>${btn('flip','التفاصيل','go alt')}${leave}`}
+
+// Redraws only when something visible changed, so a card never resets while you hold it.
+function draw(){
+ if(dragging)return;
+ const html=view();
+ if(session&&room&&room.status=='lobby'){const ids=room.players.map(p=>p.id);setTimeout(()=>seen=new Set(ids),0)}
+ const key=html.replace(/ pop/g,'');
+ if(key===last)return;last=key;app.innerHTML=html;
+ const c=document.getElementById('card');if(!c)return;
+ if(room.status=='swiping')drag();else c.onclick=flip}
+function flip(){document.getElementById('card')?.classList.toggle('back')}
+function drag(){const c=document.getElementById('card');if(!c)return;let x0=null,dx=0;const st=c.firstElementChild;
+ c.onpointerdown=e=>{dragging=true;x0=e.clientX;dx=0;c.setPointerCapture(e.pointerId);c.style.transition='none'};
+ c.onpointermove=e=>{if(x0===null)return;dx=e.clientX-x0;c.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`;st.textContent=dx>0?'تم':'لا';st.style.opacity=Math.min(Math.abs(dx)/90,1)};
+ c.onpointerup=c.onpointercancel=e=>{if(x0===null)return;x0=null;dragging=false;c.style.transition='';if(e.type=='pointerup'&&Math.abs(dx)>90)swipe(dx>0);else{c.style.transform='';st.style.opacity=0;if(e.type=='pointerup'&&Math.abs(dx)<8)flip()}}}
+
+function reset(err){session=null;room=null;seen=null;store.set(null);S={screen:'home',err}}
+function apply(state){room=state;offline=false;draw()}
+function fail(e){
+ if(e.message=='not_in_room'||e.message=='no_room'){reset(msg(e))}else if(!e.server){offline=true}
+ draw()}
+async function call(fn,extra){
+ const s=session,v=++version;
+ try{const state=await rpc(fn,{p_code:s.code,p_token:s.token,...extra});if(s===session&&v===version)apply(state)}
+ catch(e){if(s===session)fail(e)}}
+let polling=false;
+async function poll(){
+ if(!session||polling)return;polling=true;const s=session,v=version;
+ try{const state=await rpc('get_state',{p_code:s.code,p_token:s.token});if(s===session&&v===version)apply(state)}
+ catch(e){if(s===session)fail(e)}
+ polling=false}
+function enter(data){session={code:data.code,token:data.token};store.set(session);room=null;S={screen:'home'};draw();return poll()}
+// The next card shows straight away; the vote is sent in the background.
+async function swipe(yes){
+ if(S.busy||S.cur===undefined||!room||room.status!='swiping')return;S.busy=true;
+ const item=S.cur,key=voteKey(item),args={p_game:room.game,p_round:room.round,p_item:item,p_yes:yes},c=document.getElementById('card');
+ if(c)c.style.transform=`translateX(${yes?130:-130}%) rotate(${yes?15:-15}deg)`;
+ await new Promise(r=>setTimeout(r,180));
+ voted.add(key);S.busy=false;last='';draw();
+ const s=session;
+ try{const v=++version,state=await rpc('cast_vote',{p_code:s.code,p_token:s.token,...args});if(s===session&&v===version)apply(state)}
+ catch(e){voted.delete(key);if(s===session){last='';fail(e)}}}
+const setup=()=>({p_cat:S.cat,p_city:S.city||'',p_filters:S.f,p_items:matches()});
+async function save(){
+ if(S.busy)return;S.busy=true;
+ try{
+  if(S.editing){const state=await rpc('update_room',{p_code:session.code,p_token:session.token,...setup()});version++;S={screen:'home'};apply(state)}
+  else await enter(await rpc('create_room',{p_name:S.name,...setup()}));
+ }catch(e){S.err=msg(e);draw()}
+ S.busy=false}
+async function act(a){
+ const[k,v,w]=a.split(':');S.err='';
+ if(k=='home'){const code=S.code;S={screen:'home',code}}
+ else if(k=='new'||k=='joinS')S.screen=k;
+ else if(k=='cities')S.screen='city';
+ else if(k=='flip')return flip();
+ else if(k=='yes'||k=='no')return swipe(k=='yes');
+ else if(k=='create'||k=='join'){
+  const name=document.getElementById('nick').value.trim();
+  if(k=='create'){if(!name){S.err='اكتب اسمك أول.'}else{S.name=name;S.screen='cats'}}
+  else{const code=document.getElementById('code').value.trim().toUpperCase();S.code=code;
+   if(!name||code.length!=5)S.err='اكتب الكود (٥ خانات) واسمك.';
+   else{if(S.busy)return;S.busy=true;try{return await enter(await rpc('join_room',{p_code:code,p_name:name}))}catch(e){S.err=msg(e);S.busy=false}}}}
+ else if(k=='cat'){S.cat=v;S.city='';S.f={go:'out',vibe:'all',price:'all'};if(v=='movie')return save();S.screen='city'}
+ else if(k=='city'){S.city=v;if(S.cat!='food')return save();S.screen='vibe'}
+ else if(k=='set'){S.f={...S.f,[v]:w};if(S.f.go=='app'&&S.f.price=='3')S.f.price='all'}
+ else if(k=='ready')return save();
+ else if(k=='edit'){S={screen:'cats',editing:true}}
+ else if(k=='cancel'){S={screen:'home'}}
+ else if(k=='start')return call('start_game');
+ else if(k=='kick')return call('remove_player',{p_player:v});
+ else if(k=='copy'){const url=location.origin+location.pathname+'?r='+room.code;
+  try{await navigator.clipboard.writeText(url);S.copied=true}catch(e){prompt('انسخ الرابط',url)}}
+ else if(k=='leave'){const s=session;reset();draw();try{await rpc('leave_room',{p_code:s.code,p_token:s.token})}catch(e){}return}
+ draw()}
+app.onclick=e=>{const b=e.target.closest('[data-a]');if(b)act(b.dataset.a)};
+
+// Opening an invite link, or coming back after the phone locked or disconnected.
+const invite=(new URLSearchParams(location.search).get('r')||'').toUpperCase().slice(0,5),saved=store.get();
+if(saved&&(!invite||invite===saved.code))session=saved;else if(invite)S={screen:'joinS',code:invite};
+draw();poll();
+setInterval(poll,1500);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll()});
+</script></body></html>
