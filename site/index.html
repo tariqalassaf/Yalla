@@ -131,7 +131,7 @@ const R=[
 ['شيبوتلي Chipotle','سدرة، غرناطة','l','أكل مكسيكي'],
 ['بلنتي سلدز Plenty Sld’s','حطين','l','سلطات، فاز بأفضل مطعم صحي 2026'],
 ['مايسترو بيتزا','فروع كثيرة','h','بيتزا سعودية بدأت بالرياض']].map(([name,area,mood,line])=>({name,area,mood,line}));
-const GO={out:'بنطلع المطعم',app:'بنطلب توصيل'},MOVIES=[
+const GO={out:'بنروح للمطعم',app:'بنطلب توصيل'},MOVIES=[
 ['العيون الساهرة','تشويق سعودي','R15'],
 ['Avengers: Doomsday','أبطال خارقين','PG15'],
 ['Dune: Part Three','خيال علمي','PG15'],
@@ -187,7 +187,7 @@ function view(){
  case'new':case'joinS':return`${btn('home','→ رجوع','back')}${logo('small')}<h2>${S.screen=='new'?'ارحب/ي':'دخول الجلسة'}</h2>${S.screen=='joinS'?`<input id="code" maxlength="5" placeholder="كود الجلسة" aria-label="كود الجلسة" value="${esc(S.code||'')}" autocapitalize="characters" autocomplete="off">`:''}<input id="nick" maxlength="14" placeholder="${S.screen=='new'?'اسمك طال عمرك؟':'اسمك أو لقبك'}" aria-label="اسمك" value="${esc(S.name||'')}">${alert}<div class="bottom">${btn(S.screen=='new'?'create':'join','يلا','go')}</div>`;
  case'cats':return`${logo('small')}<h2>وش ودّك تختار؟</h2>${Object.entries(CATS).map(([k,t])=>btn('cat:'+k,ICONS[k]+ASK[k],'row')).join('')}${alert}${S.editing?`<div class="bottom">${btn('cancel','رجوع','alt')}</div>`:''}`;
  case'city':return`${btn(S.editing?'edit':'new','→ رجوع','back')}${logo('small')}<h2>في أي مدينة؟</h2>${CITIES.map(c=>btn('city:'+c,c,'row')).join('')}${SOON.map(c=>`<button class="row" disabled>${c}<span class="muted">قريباً</span></button>`).join('')}${alert}`;
- case'vibe':{const n=matches().length;return`${logo('small')}<h2>اقتل الحيرة</h2>${chips('go','طلعة ولا توصيل؟',GO)}${chips('vibe','خفيف/صحي ولا تدسيم؟',VIBES)}${n?'':'<p role="status" class="label">ما فيه مطاعم بهالاختيارات، غيّروا الأكل.</p>'}${alert}<div class="bottom"><button class="go" data-a="ready" ${n?'':'disabled'}>يلا</button>${btn('cities','تغيير المدينة','link')}</div>`}
+ case'vibe':{const n=matches().length;return`${logo('small')}<h2>اقتل الحيرة</h2>${chips('go','شلون بتاكلون؟',GO)}${chips('vibe','نوع الأكل',VIBES)}${n?'':'<p role="status" class="label">ما فيه مطاعم بهالاختيارات، غيّروا الأكل.</p>'}${alert}<div class="bottom"><button class="go" data-a="ready" ${n?'':'disabled'}>يلا</button>${btn('cities','تغيير المدينة','link')}</div>`}
  default:return`${logo()}<h1>خلّوا الحيرة علينا</h1><div class="warn" role="note"><strong>☢️ تحذير خطير ⚠️</strong><p>كلمة «بكيفكم» أو «معكم» تسبب نقص أكسجين<br>وزيادة دقات القلب لكل من يسمعها 🫀</p></div><p class="how">كلٍ تجيه خياراته، اختر اللي يعجبك وما عليك من أحد 👌</p><div class="tiles" role="group" aria-label="وش تبون تختارون؟">${Object.entries(CATS).map(([k,t])=>`<button class="tile" data-a="pick:${k}" aria-pressed="${pick==k}">${ICONS[k]}<span>${ASK[k]}</span></button>`).join('')}</div>${btn('new','جلسة جديدة','go')}${btn('joinS','عندي كود','alt')}<p class="muted note">بدون تحميل، رابط وبس</p>${alert}<p class="muted note" style="font-size:12px">نسخة تجريبية: تأكدوا من المكان قبل تطلعون. نحفظ اسمك المستعار وتصويتك عشان تشتغل اللعبة.</p>`}}
 
 const voteKey=i=>room.code+':'+room.game+':'+room.round+':'+i;
