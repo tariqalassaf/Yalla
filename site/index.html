@@ -77,7 +77,7 @@ h3{font-size:18px;margin:18px 0 0}
 .pic svg{width:44%;max-width:150px;height:60%}
 .brand{max-width:120px;max-height:120px;pointer-events:none}
 .info{padding:14px 24px 10px}
-.info h2{text-align:start;margin:0}
+.info h2{text-align:right;margin:0}
 .info p{opacity:.85}
 .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .pills span{border:1px solid #ffffff40;border-radius:99px;padding:0 12px;font-size:14px}
@@ -148,7 +148,7 @@ const VIBES={l:'خفيف/صحي',h:'تدسيم',all:'عادي ما تفرق'};
 const btn=(a,t,c='')=>`<button class="${c}" data-a="${a}">${t}</button>`;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
 const DATA={food:R,movie:MOVIES,do:ACTS};
-const LOGOS={'سكشن بي Section B':'logos/section-b.png','القرية النجدية':'logos/najd-village.png'};
+const LOGOS=Object.fromEntries(['section-b','sign','wbj','erleens','mama-noura','bait-al-shawarma','najd-village','raising-canes','shake-shack','plenty-slds','maestro'].map((f,i)=>[R[i].name,`logos/${f}.png`]));
 const art=x=>LOGOS[x.name]?`<img class="brand" src="${LOGOS[x.name]}" alt="" draggable="false">`:ICONS[S.cat];
 const CATS={food:'مطعم',movie:'فلم',do:'طلعة'};
 const ASK={food:'محتارررين وين ناكل؟',movie:'محتارررين وش نشوف؟',do:'ما ندري وش نسوي'};
