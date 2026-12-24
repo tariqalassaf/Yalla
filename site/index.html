@@ -104,6 +104,8 @@ h3{font-size:18px;margin:18px 0 0}
 .win h1{font-size:54px}.win h1.close{font-size:40px;margin-bottom:8px}
 .win #card{margin:20px 0 4px;min-height:300px;display:flex;flex-direction:column;text-align:center}
 .win #card .f{align-items:center;justify-content:center;gap:12px;padding:24px}
+.map{display:flex;align-items:center;justify-content:center;flex:none;min-height:48px;border-radius:14px;background:var(--light);color:var(--green);font-weight:700;text-decoration:none}
+.src{font-size:12px;opacity:.7}
 .heart{width:96px;height:96px;border-radius:50%;background:var(--orange);color:var(--green);display:flex;align-items:center;justify-content:center;font-size:48px}
 .name{font-size:36px;font-weight:700;line-height:1.4}
 .confetti{position:relative;height:44px;flex:none}
@@ -117,20 +119,21 @@ h3{font-size:18px;margin:18px 0 0}
 <script>
 const CITIES=['الرياض'],SOON=['جدة','الدمام'];
 // Real places and films, each with a source in research/card-content.md (checked 25 Dec 2026). Films go out of date: recheck weekly.
-// Food: name, area, mood (h heavy, l light), line. No prices or photos: we have no source or permission.
+// Food: name, where, mood (h heavy, l light), line, price per person and map search (Google Maps, research/card-details.md).
+// No photos: we have no permission. The map button shows them.
 const R=[
-['سكشن بي Section B','حطين','h','برجر وسلايدرز، علامة سعودية'],
-['ساين برجر Sign','الياسمين','h','برجر سعودي محبوب'],
-['WBJ','الملقا','h','برجر بخبز السمسم'],
-['برجر إيرلين Erleen’s','المصيف','h','برجر بدأ من البيت وصار مطعم'],
-['ماما نورة','الرحمانية','h','شاورما، فازت بجائزة هنقرستيشن 2026 (المنطقة الوسطى)'],
-['بيت الشاورما','مخرج ٨','h','شاورما، أشهر سلسلة بجوائز هنقرستيشن 2026'],
-['القرية النجدية','العليا','h','أكل نجدي: كبسة ومقلقل ومرقوق'],
-['رايزنق كينز','الرياض بارك','h','دجاج تندرز'],
-['شيك شاك','فروع بالرياض','h','برجر وشيك'],
-['شيبوتلي Chipotle','سدرة، غرناطة','l','أكل مكسيكي'],
-['بلنتي سلدز Plenty Sld’s','حطين','l','سلطات، فاز بأفضل مطعم صحي 2026'],
-['مايسترو بيتزا','فروع كثيرة','h','بيتزا سعودية بدأت بالرياض']].map(([name,area,mood,line])=>({name,area,mood,line}));
+['سكشن بي Section B','حطين، طريق الأمير تركي الأول','h','برجر','','','Section B burger Riyadh'],
+['ساين برجر Sign','فروع كثيرة','h','برجر','20 إلى 40','','Sign burger Riyadh'],
+['WBJ','فروع كثيرة','h','برجر','20 إلى 40','','WBJ burger Riyadh'],
+['برجر إيرلين Erleen’s','المصيف','h','برجر','20 إلى 40','','Erleen\'s Burger Riyadh'],
+['ماما نورة','فروع كثيرة','h','شاورما','20 إلى 40','بعض الفروع إلى 80','Mama Noura Riyadh'],
+['بيت الشاورما','فروع كثيرة','h','شاورما','20 إلى 40','','Shawarma House Riyadh'],
+['القرية النجدية','التخصصي وفروع ثانية','h','أكل نجدي','40 إلى 160','','Najd Village Riyadh'],
+['رايزنق كينز','فروع كثيرة','h','دجاج','40 إلى 60','فرع واحد من 20','Raising Cane\'s Riyadh'],
+['شيك شاك','سدرة، البوليفارد وغيرها','h','برجر','40 إلى 140','','Shake Shack Riyadh'],
+['شيبوتلي Chipotle','سدرة، غرناطة','l','مكسيكي','40 إلى 140','','Chipotle Riyadh'],
+['بلنتي سلدز Plenty Sld’s','الإمام سعود، حطين','l','سلطات','20 إلى 60','','Plenty Sld\'s Riyadh'],
+['مايسترو بيتزا','فروع كثيرة','h','بيتزا','40 إلى 120','','Maestro Pizza Riyadh']].map(([name,area,mood,line,price,extra,map])=>({name,area,mood,line,price,extra,map}));
 const GO={out:'بنروح للمطعم',app:'بنطلب توصيل'},MOVIES=[
 ['العيون الساهرة','تشويق سعودي','R15'],
 ['Avengers: Doomsday','أبطال خارقين','PG15'],
@@ -153,7 +156,9 @@ const VIBES={l:'خفيف/صحي',h:'تدسيم',all:'عادي ما تفرق'};
 const btn=(a,t,c='')=>`<button class="${c}" data-a="${a}">${t}</button>`;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
 const DATA={food:R,movie:MOVIES,do:ACTS};
-const LOGOS=Object.fromEntries(['section-b','sign','wbj','erleens','mama-noura','bait-al-shawarma','najd-village','raising-canes','shake-shack','chipotle','plenty-slds','maestro'].map((f,i)=>[R[i].name,`logos/${f}.png`]));
+const LOGOS=Object.fromEntries(['section-b','sign','wbj','erleens','mama-noura','bait-al-shawarma','najd-village','raising-canes','shake-shack','chipotle','plenty-slds','maestro'].map((f,i)=>[R[i].name,`logos/${f}.webp`]));
+let warmed=[];
+const preload=()=>{if(!warmed.length)warmed=Object.values(LOGOS).map(src=>Object.assign(new Image(),{src}))};
 const art=x=>LOGOS[x.name]?`<img class="brand" src="${LOGOS[x.name]}" alt="" draggable="false">`:ICONS[S.cat];
 const CATS={food:'مطعم',movie:'فلم',do:'طلعة'};
 const ASK={food:'ماندري وش ناكل',movie:'ماندري وش نتابع',do:'ماندري وش نسوي'};
@@ -161,9 +166,11 @@ const svg=d=>`<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-
 const ICONS={food:svg('<path d="M11 5v13a6 6 0 0 0 12 0V5M17 5v38M37 43V5c-6 3-9 9-9 20h9"/>'),movie:svg('<rect x="5" y="9" width="38" height="30" rx="8"/><path d="M20 17l11 7-11 7z"/>'),do:svg('<path d="M24 43S9 29 9 19a15 15 0 0 1 30 0c0 10-15 24-15 24z"/><circle cx="24" cy="19" r="5"/>')};
 const logo=(c='')=>`<img class="logo ${c}" src="logo.svg" alt="يلا">`;
 const num=n=>n.toLocaleString('ar-EG');
-const details=x=>`<h2 dir="auto">${x.name}</h2>${x.line?`<p>${x.line}</p>`:''}<p>${x.area}</p>`;
+const perPerson=x=>x.price?`${x.price} ر.س للشخص`:'';
+const mapLink=x=>x.map?`<a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(x.map)}" target="_blank" rel="noopener">شوف الصور والموقع</a>`:'';
+const details=x=>`<h2 dir="auto">${x.name}</h2>${x.line?`<p>${x.line}</p>`:''}<p>${x.area}</p>${x.price?`<p>${perPerson(x)}${x.extra?`<br>${x.extra}`:''}</p><p class="src">السعر من قوقل ماب ويختلف حسب الفرع</p>`:''}${mapLink(x)}`;
 // The swipe card. No photos yet, so the top shows the line icon.
-const card=k=>{const x=DATA[S.cat][k];return`<div class="stack"><div id="card" data-k="${k}"><div class="stamp yes" aria-hidden="true">تم!</div><div class="stamp no" aria-hidden="true">لا</div><div class="f"><div class="pic">${art(x)}</div><div class="info"><h2 dir="auto">${x.name}</h2><p>${x.area}</p>${x.line?`<div class="pills"><span>${x.line}</span></div>`:''}<button class="hint" data-a="flip">اضغط للتفاصيل</button></div></div><div class="b">${details(x)}<button class="hint" data-a="flip">اضغط للرجوع</button></div></div></div>`};
+const card=k=>{const x=DATA[S.cat][k];return`<div class="stack"><div id="card" data-k="${k}"><div class="stamp yes" aria-hidden="true">تم!</div><div class="stamp no" aria-hidden="true">لا</div><div class="f"><div class="pic">${art(x)}</div><div class="info"><h2 dir="auto">${x.name}</h2><p>${x.area}${x.price?` · ${x.price} ر.س`:''}</p>${x.line?`<div class="pills"><span>${x.line}</span></div>`:''}<button class="hint" data-a="flip">اضغط للتفاصيل</button></div></div><div class="b">${details(x)}<button class="hint" data-a="flip">اضغط للرجوع</button></div></div></div>`};
 
 // --- Connection to Supabase. The publishable key is meant to be public. ---
 const API='https://uiqavkmzohbgduzgzewl.supabase.co/rest/v1/rpc/',KEY='sb_publishable_t8EM6NTSeE-5TU6qZQ2yqA_0vnV05rE';
@@ -205,7 +212,7 @@ function roomView(){
   <div class="bottom">${isHost()?`<button class="go" data-a="start" ${here>1?'':'disabled'}><img class="golog" src="logo.svg" alt="يلا!"></button>${btn('edit','تغيير الاختيارات','link')}`:`<p class="center">ننتظر البداية من ${esc(host.name)}…</p>`}${leave}</div>`}
  if(room.status=='done'){const x=DATA[S.cat][room.winner];
   const bits=top=>room.closest?'':`<div class="confetti" aria-hidden="true">${Array.from({length:14},(_,i)=>`<i style="left:${(i*37+(top?5:11))%97}%;top:${(i*53)%30}px;rotate:${(i*47)%180}deg;animation-delay:${i%5/10}s"></i>`).join('')}</div>`;
-  return`<div class="win center">${bits(true)}<h1 class="${room.closest?'close':''}">${room.closest?'أقرب شي لكم':'اتفقتوا!'}</h1><p>${room.closest?'أكثر شي عجبكم':'كلكم تبون'}</p><div id="card"><div class="f"><div class="heart" aria-hidden="true">♥&#xFE0E;</div><div class="name" dir="auto">${x.name}</div></div><div class="b">${details(x)}</div></div>${bits(false)}</div>
+  return`<div class="win center">${bits(true)}<h1 class="${room.closest?'close':''}">${room.closest?'أقرب شي لكم':'اتفقتوا!'}</h1><p>${room.closest?'أكثر شي عجبكم':'كلكم تبون'}</p><div id="card"><div class="f">${LOGOS[x.name]?art(x):'<div class="heart" aria-hidden="true">♥&#xFE0E;</div>'}<div class="name" dir="auto">${x.name}</div></div><div class="b">${details(x)}</div></div>${bits(false)}</div>
   <div class="bottom">${btn('flip',S.cat=='movie'?'يلا شغّلوه!':S.cat=='food'&&S.f.go=='app'?'يلا اطلبوا!':'يلا مشينا!','go orange')}${isHost()?btn('edit','جولة جديدة','alt'):`<p class="center" style="margin-top:14px">تبون جولة ثانية؟ ${esc(host.name)} يبدأها</p>`}${leave}</div>`}
  if(!mine().in_game)return`${logo('small')}<h2>اللعبة بدأت</h2><p class="center">شوي وتدخلون معهم الجولة الجاية</p><div class="bottom">${leave}</div>`;
  const left=room.queue.filter(i=>!voted.has(voteKey(i)));
@@ -228,10 +235,10 @@ function draw(){
  app.innerHTML=html;
  if(at)app.querySelector(at)?.focus({preventScroll:true});
  const c=document.getElementById('card');if(!c)return;
- if(room.status=='swiping')drag();else c.onclick=flip}
+ if(room.status=='swiping')drag();else c.onclick=e=>{if(!e.target.closest('a'))flip()}}
 function flip(){const c=document.getElementById('card');if(!c)return;const held=c.contains(document.activeElement);c.classList.toggle('flipped');if(held)c.querySelector(c.classList.contains('flipped')?'.b button':'.f button')?.focus({preventScroll:true})}
 function drag(){const c=document.getElementById('card');if(!c)return;let x0=null,dx=0;const[yes,no]=c.querySelectorAll('.stamp'),stack=c.parentElement;
- c.onpointerdown=e=>{if(e.target.closest('button'))return;dragging=true;x0=e.clientX;dx=0;c.setPointerCapture(e.pointerId);c.style.transition='none'};
+ c.onpointerdown=e=>{if(e.target.closest('button,a'))return;dragging=true;x0=e.clientX;dx=0;c.setPointerCapture(e.pointerId);c.style.transition='none'};
  c.onpointermove=e=>{if(x0===null)return;dx=e.clientX-x0;c.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`;stack.classList.toggle('moving',Math.abs(dx)>8);const o=Math.min(Math.abs(dx)/90,1);yes.style.opacity=dx>0?o:0;no.style.opacity=dx<0?o:0};
  c.onpointerup=c.onpointercancel=e=>{if(x0===null)return;x0=null;dragging=false;c.style.transition='';if(e.type=='pointerup'&&Math.abs(dx)>90)swipe(dx>0);else{c.style.transform='';stack.classList.remove('moving');yes.style.opacity=no.style.opacity=0;if(e.type=='pointerup'&&Math.abs(dx)<8)flip()}}}
 
@@ -250,7 +257,7 @@ async function poll(){
  try{const state=await rpc('get_state',{p_code:s.code,p_token:s.token});if(s===session&&v===version)apply(state)}
  catch(e){if(s===session)fail(e)}
  polling=false}
-function enter(data){session={code:data.code,token:data.token};store.set(session);room=null;S={screen:'home'};draw();return poll()}
+function enter(data){preload();session={code:data.code,token:data.token};store.set(session);room=null;S={screen:'home'};draw();return poll()}
 // The next card shows straight away; the vote is sent in the background.
 async function swipe(yes){
  if(S.busy||S.cur===undefined||!room||room.status!='swiping')return;S.busy=true;
@@ -301,7 +308,7 @@ app.onclick=e=>{const b=e.target.closest('[data-a]');if(b)act(b.dataset.a)};
 
 // Opening an invite link, or coming back after the phone locked or disconnected.
 const invite=(new URLSearchParams(location.search).get('r')||'').toUpperCase().slice(0,5),saved=store.get();
-if(saved&&(!invite||invite===saved.code))session=saved;else if(invite)S={screen:'joinS',code:invite};
+if(saved&&(!invite||invite===saved.code)){session=saved;preload()}else if(invite)S={screen:'joinS',code:invite};
 draw();poll();
 setInterval(poll,1500);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll()});
