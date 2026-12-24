@@ -103,7 +103,7 @@ function view(){
  case'cats':return`<h2>وش ودّك تختار؟</h2>${Object.entries(CATS).map(([k,t])=>btn('cat:'+k,t,'row')).join('')}${S.editing?btn('cancel','رجوع'):''}`;
  case'city':return`<h2>أنت في أي مدينة؟</h2>${Object.keys(CITIES).map(c=>btn('city:'+c,c,'row')).join('')}<p role="alert">${S.err||''}</p>`;
  case'vibe':{const n=matches().length;return`<h2>ظبّط الطلعة</h2>${chips('go','طلعة ولا توصيل؟',GO)}${chips('vibe','خفيف ولا دسم؟ كلها حلوة 😋',VIBES)}${chips('price','كم الميزانية؟',Object.fromEntries(Object.entries(BUDGET).filter(([k])=>k!='3'||S.f.go=='out')))}${n?'':'<p role="status">ما فيه مطاعم بهالاختيارات، غيّر الميزانية أو الأكل.</p>'}<button class="go" data-a="ready" ${n?'':'disabled style="opacity:.4"'}>يلا</button>${btn('cities','غيّر المدينة')}<p role="alert">${S.err||''}</p>`}
- default:return`<h1>محتار؟ خلها علينا</h1><p>اجمع الربع، وكل واحد يسحب على كيفه، ونوقف أول ما تتفقون.</p>${btn('new','سوّ قروب','go')}${btn('joinS','عندي كود','row')}<p role="alert">${S.err||''}</p><small>نسخة تجريبية: المطاعم والخيارات مو حقيقية. نحفظ اسمك المستعار وتصويتك عشان تشتغل اللعبة.</small>`}}
+ default:return`<h1>محتار؟ خلها علينا</h1><p>اجمع الربع، وكل واحد يسحب على كيفه، ونوقف أول ما تتفقون.</p>${btn('new','سوّ قروب 🎉','go')}${btn('joinS','عندي كود','row')}<p role="alert">${S.err||''}</p><small>نسخة تجريبية: المطاعم والخيارات مو حقيقية. نحفظ اسمك المستعار وتصويتك عشان تشتغل اللعبة.</small>`}}
 
 const voteKey=i=>room.code+':'+room.game+':'+room.round+':'+i;
 function roomView(){
