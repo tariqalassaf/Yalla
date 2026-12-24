@@ -124,6 +124,7 @@ const R=[
 ['القرية النجدية','العليا','h','أكل نجدي: كبسة ومقلقل ومرقوق'],
 ['رايزنق كينز','الرياض بارك','h','دجاج تندرز'],
 ['شيك شاك','فروع بالرياض','h','برجر وشيك'],
+['شيبوتلي Chipotle','سدرة، غرناطة','l','أكل مكسيكي'],
 ['بلنتي سلدز Plenty Sld’s','حطين','l','سلطات، فاز بأفضل مطعم صحي 2026'],
 ['مايسترو بيتزا','فروع كثيرة','h','بيتزا سعودية بدأت بالرياض']].map(([name,area,mood,line])=>({name,area,mood,line}));
 const GO={out:'بنطلع المطعم',app:'بنطلب توصيل'},MOVIES=[
@@ -148,7 +149,7 @@ const VIBES={l:'خفيف/صحي',h:'تدسيم',all:'عادي ما تفرق'};
 const btn=(a,t,c='')=>`<button class="${c}" data-a="${a}">${t}</button>`;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
 const DATA={food:R,movie:MOVIES,do:ACTS};
-const LOGOS=Object.fromEntries(['section-b','sign','wbj','erleens','mama-noura','bait-al-shawarma','najd-village','raising-canes','shake-shack','plenty-slds','maestro'].map((f,i)=>[R[i].name,`logos/${f}.png`]));
+const LOGOS=Object.fromEntries(['section-b','sign','wbj','erleens','mama-noura','bait-al-shawarma','najd-village','raising-canes','shake-shack','chipotle','plenty-slds','maestro'].map((f,i)=>[R[i].name,`logos/${f}.png`]));
 const art=x=>LOGOS[x.name]?`<img class="brand" src="${LOGOS[x.name]}" alt="" draggable="false">`:ICONS[S.cat];
 const CATS={food:'مطعم',movie:'فلم',do:'طلعة'};
 const ASK={food:'محتارررين وين ناكل؟',movie:'محتارررين وش نشوف؟',do:'ما ندري وش نسوي'};
