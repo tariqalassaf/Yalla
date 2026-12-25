@@ -214,6 +214,7 @@ const btn=(a,t,c='')=>`<button class="${c}" data-a="${a}">${t}</button>`;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
 const DATA={food:R,movie:MOVIES,do:ACTS};
 const LOGOS=Object.fromEntries(['section-b','sign','wbj','erleens','mama-noura','bait-al-shawarma','najd-village','raising-canes','shake-shack','chipotle','plenty-slds','maestro'].map((f,i)=>[R[i].name,`logos/${f}.webp`]));
+for(const [n,f] of [['Kcal كال','kcal'],['أولا Olla','olla']])LOGOS[n]=`logos/${f}.webp`;
 let warmed=[];
 const preload=()=>{if(!warmed.length)warmed=Object.values(LOGOS).map(src=>Object.assign(new Image(),{src}))};
 const art=x=>LOGOS[x.name]?`<img class="brand" src="${LOGOS[x.name]}" alt="" draggable="false">`:ICONS[S.cat];
