@@ -194,7 +194,8 @@ const ACTS=[
 ['SuperPark','حياة مول','ألعاب داخلية'],
 ['بوليفارد وورلد','موسم الرياض',''],
 ['كشتة بر','فكرة عامة، مو مكان محدد','']].map(([name,area,line])=>({name,area,line}));
-const matches=()=>DATA[S.cat].map((_,i)=>i).filter(i=>S.cat!='food'||S.f.vibe=='all'||R[i].mood==S.f.vibe);
+const NO_DELIVERY=[R.find(r=>r.map.startsWith('Chipotle')).name];
+const matches=()=>DATA[S.cat].map((_,i)=>i).filter(i=>S.cat!='food'||(S.f.vibe=='all'||R[i].mood==S.f.vibe)&&!(S.f.go=='app'&&NO_DELIVERY.includes(R[i].name)));
 const chips=(key,title,o)=>`<p class="label">${title}</p><div class="chips" role="group" aria-label="${title}">${Object.entries(o).map(([k,t])=>`<button data-a="set:${key}:${k}" aria-pressed="${S.f[key]==k}">${t}</button>`).join('')}</div>`;
 const VIBES={l:'خفيف/صحي',h:'تدسيم',all:'عادي ما تفرق'};
 const btn=(a,t,c='')=>`<button class="${c}" data-a="${a}">${t}</button>`;
