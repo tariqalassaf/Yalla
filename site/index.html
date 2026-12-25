@@ -105,11 +105,9 @@ h3{font-size:18px;margin:18px 0 0}
 .win #card{margin:20px 0 4px;min-height:300px;display:flex;flex-direction:column;text-align:center}
 .win #card .f{align-items:center;justify-content:center;gap:12px;padding:24px}
 .map{display:flex;align-items:center;justify-content:center;flex:none;min-height:48px;border-radius:14px;background:var(--light);color:var(--green);font-weight:700;text-decoration:none}
-.src{font-size:12px;opacity:.7}
 #card .b h2{margin:0}#card .b .map{min-height:44px}#card .b .hint{padding:2px 0;min-height:32px}
 .meals{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;font-size:14px}
-.meals{align-items:flex-start}.meals li.shot{flex-basis:100%;background:none;padding:0}
-.meals li{background:#ffffff1f;border-radius:12px;padding:4px 12px}.meals img{display:block;width:84px;height:84px;object-fit:cover;border-radius:8px;margin:4px auto}
+.meals li{background:#ffffff1f;border-radius:12px;padding:4px 12px}
 .heart{width:96px;height:96px;border-radius:50%;background:var(--orange);color:var(--green);display:flex;align-items:center;justify-content:center;font-size:48px}
 .name{font-size:36px;font-weight:700;line-height:1.4}
 .confetti{position:relative;height:44px;flex:none}
@@ -123,35 +121,35 @@ h3{font-size:18px;margin:18px 0 0}
 <script>
 const CITIES=['الرياض'],SOON=['جدة','الدمام'];
 // Real places and films, each with a source in research/card-content.md (checked 25 Dec 2026). Films go out of date: recheck weekly.
-// Food: name, where, mood (h heavy, l light), line, price per person and map search (Google Maps, research/card-details.md).
-// No photos: we have no permission. The map button shows them.
+// Food: name, branches, mood (h heavy, l light), front line, map search and official menu link.
+// No photos or prices.
 const R=[
-['سكشن بي Section B','حطين، طريق الأمير تركي الأول','h','برجر','','','Section B burger Riyadh'],
-['ساين برجر Sign','فروع كثيرة','h','برجر','20 إلى 40','','Sign burger Riyadh'],
-['WBJ','فروع كثيرة','h','برجر','20 إلى 40','','WBJ burger Riyadh'],
-['برجر إيرلين Erleen’s','المصيف','h','برجر','20 إلى 40','','Erleen\'s Burger Riyadh'],
-['ماما نورة','فروع كثيرة','h','شاورما','20 إلى 40','بعض الفروع إلى 80','Mama Noura Riyadh'],
-['بيت الشاورما','فروع كثيرة','h','شاورما','20 إلى 40','','Shawarma House Riyadh'],
-['القرية النجدية','التخصصي وفروع ثانية','h','أكل نجدي','40 إلى 160','','Najd Village Riyadh'],
-['رايزنق كينز','فروع كثيرة','h','دجاج','40 إلى 60','فرع واحد من 20','Raising Cane\'s Riyadh'],
-['شيك شاك','سدرة، البوليفارد وغيرها','h','برجر','40 إلى 140','','Shake Shack Riyadh'],
-['شيبوتلي Chipotle','سدرة، غرناطة','l','مكسيكي','40 إلى 140','','Chipotle Riyadh'],
-['بلنتي سلدز Plenty Sld’s','الإمام سعود، حطين','l','سلطات','20 إلى 60','','Plenty Sld\'s Riyadh'],
-['مايسترو بيتزا','فروع كثيرة','h','بيتزا','40 إلى 120','','Maestro Pizza Riyadh']].map(([name,area,mood,line,price,extra,map])=>({name,area,mood,line,price,extra,map}));
-// Well-known or main dishes (research/famous-meals.md). No photos without the restaurant's permission.
+['سكشن بي Section B','حطين، طريق الأمير تركي الأول','h','دجاجهم الحار يصحصحك 🔥','Section B burger Riyadh','https://sectionb.web.order.sa/'],
+['ساين برجر Sign','فروع كثيرة','h','برجر بلمسة وردية 🩷','Sign burger Riyadh','https://signsa.com'],
+['WBJ','فروع كثيرة','h','واغيو وجبن سايح 🧀','WBJ burger Riyadh','https://wbj.web.order.sa/products/list'],
+['برجر إيرلين Erleen’s','المصيف','h','كلوب ساندويتش ينطلب لحاله 🥪','Erleen\'s Burger Riyadh','https://www.erleensburger.com/'],
+['ماما نورة','فروع كثيرة','h','شاورما فازت بجوائز 🏆','Mama Noura Riyadh','https://mamanoura.com/#menu'],
+['بيت الشاورما','فروع كثيرة','h','للي جوعه ما ينتظر 🌯','Shawarma House Riyadh','https://www.instagram.com/shawarmahousesa/'],
+['القرية النجدية','التخصصي وفروع ثانية','h','كبسة ومرقوق على أصولها 🍛','Najd Village Riyadh','https://najdvillage.com/menu/'],
+['رايزنق كينز','فروع كثيرة','h','تندرز وصوصهم هو السالفة 🍗','Raising Cane\'s Riyadh','https://www.raisingcanesme.com/ar/menu'],
+['شيك شاك','سدرة، البوليفارد وغيرها','h','شاك برجر ومعه شيك 🥤','Shake Shack Riyadh','https://www.shakeshackme.com/en/menu?country=Saudi%20Arabia'],
+['شيبوتلي Chipotle','سدرة، غرناطة','l','ركّب طلبك على كيفك 🌯','Chipotle Riyadh','https://chipotleme.com/en/'],
+['بلنتي سلدز Plenty Sld’s','الإمام سعود، حطين','l','دلّع صحتك بدون ما تجوع 🥗','Plenty Sld\'s Riyadh','https://plentyslds.my.taker.io/menu'],
+['مايسترو بيتزا','فروع كثيرة','h','رانشي هالبينو لأهل الحار 🌶️','Maestro Pizza Riyadh','https://maestropizza.com/menu']].map(([name,area,mood,line,map,menu])=>({name,area,mood,line,map,menu}));
+// Well-known or main dishes (research/famous-meals.md).
 const MEALS=[
-[['ساندويتش دجاج حار مقلي','meals/section-b.webp'],['برجر لحم']],
-[['وجبة ساين لحم','meals/sign.webp'],['وجبة ساين دجاج'],['وجبة ساين دجاج حار']],
-[['برجر واغيو كلاسيك'],['برجر دبليو بي جي','meals/wbj.webp'],['بيق دبليو']],
-[['كلوب ساندويتش','meals/erleens.webp'],['برجر لحم'],['برجر دجاج']],
-[['شاورما لحم'],['بروستد'],['شيش طاووق']],
-[['شاورما دجاج'],['شاورما لحم'],['عربي دجاج']],
-[['كبسة'],['مقلقل'],['مرقوق']],
-[['تشيكن فنقرز']],
-[['شاك برجر'],['دبل شاك برجر']],
-[['بوريتو'],['بول']],
-[['سلطة تشيبوتلي كيل']],
-[['كلاسيك رانشي هالبينو'],['بيبروني']]];
+['ساندويتش دجاج حار مقلي','برجر لحم'],
+['وجبة ساين لحم','وجبة ساين دجاج','وجبة ساين دجاج حار'],
+['برجر واغيو كلاسيك','برجر دبليو بي جي','بيق دبليو'],
+['كلوب ساندويتش','برجر لحم','برجر دجاج'],
+['شاورما لحم','بروستد','شيش طاووق'],
+['شاورما دجاج','شاورما لحم','عربي دجاج'],
+['كبسة','مقلقل','مرقوق'],
+['تشيكن فنقرز'],
+['شاك برجر','دبل شاك برجر'],
+['بوريتو','بول'],
+['سلطة تشيبوتلي كيل'],
+['كلاسيك رانشي هالبينو','بيبروني']];
 MEALS.forEach((m,i)=>R[i].meals=m);
 const GO={out:'بنروح للمطعم',app:'بنطلب توصيل'},MOVIES=[
 ['العيون الساهرة','تشويق سعودي','R15'],
@@ -185,12 +183,14 @@ const svg=d=>`<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-
 const ICONS={food:svg('<path d="M11 5v13a6 6 0 0 0 12 0V5M17 5v38M37 43V5c-6 3-9 9-9 20h9"/>'),movie:svg('<rect x="5" y="9" width="38" height="30" rx="8"/><path d="M20 17l11 7-11 7z"/>'),do:svg('<path d="M24 43S9 29 9 19a15 15 0 0 1 30 0c0 10-15 24-15 24z"/><circle cx="24" cy="19" r="5"/>')};
 const logo=(c='')=>`<img class="logo ${c}" src="logo.svg" alt="يلا">`;
 const num=n=>n.toLocaleString('ar-EG');
-const perPerson=x=>x.price?`${x.price} ر.س للشخص`:'';
 const mapLink=x=>x.map?`<a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(x.map)}" target="_blank" rel="noopener">شوف الصور والموقع</a>`:'';
-const meals=x=>x.meals?`<ul class="meals" aria-label="أطباقهم">${x.meals.map(([n,pic])=>`<li${pic?' class="shot"':''}>${pic?`<img src="${pic}" alt="">`:''}${n}</li>`).join('')}</ul>`:'';
-const details=x=>`<h2 dir="auto">${x.name}</h2><p>${x.line&&x.meals?x.line+' · ':x.line?x.line+'<br>':''}${x.area}</p>${meals(x)}${x.price?`<p>${perPerson(x)}${x.extra?`<br>${x.extra}`:''}</p><p class="src">السعر من قوقل ماب ويختلف حسب الفرع</p>`:''}${mapLink(x)}`;
+const meals=x=>x.meals?`<ul class="meals" aria-label="أطباقهم">${x.meals.map(n=>`<li>${n}</li>`).join('')}</ul>`:'';
+const link=(url,label)=>`<a class="map" href="${url.replace(/&/g,'&amp;')}" target="_blank" rel="noopener">${label}</a>`;
+// Where the place is only matters when they are going there, not for delivery.
+const going=x=>x.map&&S.f.go=='out';
+const details=x=>`<h2 dir="auto">${x.name}</h2>${x.line?`<p>${x.line}</p>`:''}${x.map?(going(x)?`<p>${x.area}</p>`:''):`<p>${x.area}</p>`}${meals(x)}${x.menu?link(x.menu,'شوف المنيو'):''}${going(x)?link('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(x.map),'شوف الصور والموقع'):''}`;
 // The swipe card. No photos yet, so the top shows the line icon.
-const card=k=>{const x=DATA[S.cat][k];return`<div class="stack"><div id="card" data-k="${k}"><div class="stamp yes" aria-hidden="true">تم!</div><div class="stamp no" aria-hidden="true">لا</div><div class="f"><div class="pic">${art(x)}</div><div class="info"><h2 dir="auto">${x.name}</h2><p>${x.area}${x.price?` · ${x.price} ر.س`:''}</p>${x.line?`<div class="pills"><span>${x.line}</span></div>`:''}<button class="hint" data-a="flip">اضغط للتفاصيل</button></div></div><div class="b">${details(x)}<button class="hint" data-a="flip">اضغط للرجوع</button></div></div></div>`};
+const card=k=>{const x=DATA[S.cat][k];return`<div class="stack"><div id="card" data-k="${k}"><div class="stamp yes" aria-hidden="true">تم!</div><div class="stamp no" aria-hidden="true">لا</div><div class="f"><div class="pic">${art(x)}</div><div class="info"><h2 dir="auto">${x.name}</h2>${x.map?'':`<p>${x.area}</p>`}${x.line?`<div class="pills"><span>${x.line}</span></div>`:''}<button class="hint" data-a="flip">اضغط للتفاصيل</button></div></div><div class="b">${details(x)}<button class="hint" data-a="flip">اضغط للرجوع</button></div></div></div>`};
 
 // --- Connection to Supabase. The publishable key is meant to be public. ---
 const API='https://uiqavkmzohbgduzgzewl.supabase.co/rest/v1/rpc/',KEY='sb_publishable_t8EM6NTSeE-5TU6qZQ2yqA_0vnV05rE';
@@ -241,7 +241,7 @@ function roomView(){
   return`${logo('small')}<h2>خلصت خياراتك</h2><p class="center">ننتظر الباقين يخلصون…</p>${away.length?`<p class="center">غايب: ${away.join('، ')}</p>`:''}${room.players.filter(p=>p.in_game&&!p.away).length<2?'<p class="center">ما بقى غيرك، ننتظر أحد يرجع</p>':''}<div class="bottom">${leave}</div>`}
  // The database deals at most 10 cards, then 5 in the last round.
  const total=Math.min(room.round?5:10,matches().length),at=Math.max(1,total-left.length+1);
- return`<div class="swipe"><div class="top">${logo('small')}<span>${num(at)} من ${num(total)}</span></div><div class="bar" aria-hidden="true"><i style="width:${at/total*100}%"></i></div><p class="center tip">${room.round?'آخر جولة: أكثر خيارات عجبتكم':'نصيحة: خلك أناني 😌'}</p>${card(S.cur)}<div class="acts"><button class="yes" data-a="yes" aria-label="تم">♥&#xFE0E;</button><button data-a="no" aria-label="لا">✕</button></div><p class="muted center" style="margin-top:14px">يمين: تم · يسار: لا</p>${leave}</div>`}
+ return`<div class="swipe"><div class="top">${logo('small')}<span>${num(at)} من ${num(total)}</span></div><div class="bar" aria-hidden="true"><i style="width:${at/total*100}%"></i></div><p class="center tip">${room.round?'آخر جولة: أكثر خيارات عجبتكم':'خلك أناني بالاختيار 😎'}</p>${card(S.cur)}<div class="acts"><button class="yes" data-a="yes" aria-label="تم">♥&#xFE0E;</button><button data-a="no" aria-label="لا">✕</button></div><p class="muted center" style="margin-top:14px">يمين: تم · يسار: لا</p>${leave}</div>`}
 
 // Redraws only when something visible changed, so a card never resets while you hold it.
 function draw(){
