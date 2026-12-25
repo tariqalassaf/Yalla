@@ -35,12 +35,18 @@ input{width:100%;height:64px;background:#fff;border:2px solid var(--faded);borde
 .net{background:var(--pale);border-radius:12px;padding:8px 14px;text-align:center;margin-bottom:8px}
 
 .logo{display:block;margin:0 auto;width:206px;height:auto}
-.logo.small{width:90px}
+.logo.small{width:90px}.logo.hero{width:150px}
 .tiles{display:flex;flex-direction:column;gap:10px;margin:0;padding:8px 0 16px}
+.chat{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.chat li{background:#fff;border-radius:16px 16px 4px 16px;padding:1px 12px;font-size:13px;font-weight:600;box-shadow:0 4px 12px #0f3d2e14;animation:pop .45s both}
+.chat li:nth-child(even){background:var(--light);border-radius:16px 16px 16px 4px}
+#mute{position:fixed;top:calc(env(safe-area-inset-top,0px) + 24px);left:max(8px,calc(50% - 202px));width:40px;height:40px;padding:0;border-radius:50%;background:#fff;box-shadow:0 4px 12px #0f3d2e26;font-size:18px;z-index:5}
+#hush{position:fixed;top:calc(env(safe-area-inset-top,0px) + 26px);left:max(56px,calc(50% - 154px));background:var(--green);color:#fff;border-radius:16px 16px 16px 4px;padding:4px 12px;font-size:18px;z-index:5;animation:pop .45s both,away .6s 3.9s forwards}
+#hush[hidden]{display:none}@keyframes away{to{opacity:0}}
 .warn{background:var(--pale);border:2px solid var(--orange);border-radius:18px;overflow:hidden;margin-top:12px;text-align:center}
 .warn::before{content:'';display:block;height:10px;background:repeating-linear-gradient(45deg,var(--orange) 0 10px,var(--green) 10px 20px)}
 .warn strong{display:block;font-size:19px;margin-top:6px}.warn p{font-size:14px;font-weight:600;padding:2px 10px 10px}
-.how{margin-top:auto;padding-top:22px;text-align:center;font-size:14px;font-weight:600}
+.how{margin-top:auto;padding-top:12px;text-align:center;font-size:14px;font-weight:600}
 .tile{width:100%;min-height:68px;border-radius:22px;background:#fff;display:flex;align-items:center;gap:16px;padding:10px 20px;font-size:19px;text-align:start;box-shadow:0 10px 24px #0f3d2e14}
 .tile svg{flex:none;width:36px;height:36px;color:var(--green2)}
 .tile[aria-pressed=true]{background:var(--green);color:#fff}
@@ -228,6 +234,9 @@ let S={screen:'home'},pick='food',session=null,room=null,last='',version=0,offli
 const mine=()=>room.players.find(p=>p.id===room.me);
 const isHost=()=>mine().host;
 
+// The group-chat lines that pop up one by one on the first screen.
+const CHAT=['وش ناكل','بكيفكم','وين نروح','دقيقة بشوف تيكتوك','خل نطلع','معقولة يعني الرياض ما فيها أماكن؟؟','خل نغير مطعم'];
+let chatStart=0;
 function view(){
  if(session&&!S.editing){if(!room)return`${logo('small')}<h2>لحظة…</h2>${offline?'<p class="net">الاتصال ضعيف، نحاول مرة ثانية</p>':''}<div class="bottom">${btn('leave','رجوع','alt')}</div>`;return(offline?'<p class="net">الاتصال ضعيف، نحاول نرجع</p>':'')+roomView()}
  const alert=`<p role="alert">${S.err||''}</p>`;
@@ -236,7 +245,7 @@ function view(){
  case'cats':return`${logo('small')}<h2>وش ودّك تختار؟</h2>${Object.entries(CATS).map(([k,t])=>btn('cat:'+k,ICONS[k]+ASK[k],'row')).join('')}${alert}${S.editing?`<div class="bottom">${btn('cancel','رجوع','alt')}</div>`:''}`;
  case'city':return`${btn(S.editing?'edit':'new','→ رجوع','back')}${logo('small')}<h2>في أي مدينة؟</h2>${CITIES.map(c=>btn('city:'+c,c,'row')).join('')}${SOON.map(c=>`<button class="row" disabled>${c}<span class="muted">قريباً</span></button>`).join('')}${alert}`;
  case'vibe':{const n=matches().length;return`${logo('small')}<h2>اقتل الحيرة</h2>${chips('go','شلون بتاكلون؟',GO)}${chips('vibe','نوع الأكل',VIBES)}${n?'':'<p role="status" class="label">ما فيه مطاعم بهالاختيارات، غيّروا الأكل.</p>'}${alert}<div class="bottom"><button class="go" data-a="ready" ${n?'':'disabled'}>يلا</button>${btn('cities','تغيير المدينة','link')}</div>`}
- default:return`${logo()}<h1>خلّوا الحيرة علينا</h1><div class="warn" role="note"><strong>☢️ تحذير خطير ⚠️</strong><p>كلمة «بكيفكم» أو «معكم» تسبب نقص أكسجين<br>وزيادة دقات القلب لكل من يسمعها 🫀</p></div><p class="how">كلٍ تجيه خياراته، اختر اللي يعجبك وما عليك من أحد 👌</p><div class="tiles" role="group" aria-label="وش تبون تختارون؟">${Object.entries(CATS).map(([k,t])=>`<button class="tile" data-a="pick:${k}" aria-pressed="${pick==k}">${ICONS[k]}<span>${ASK[k]}</span></button>`).join('')}</div>${btn('new','جلسة جديدة','go')}${btn('joinS','عندي كود','alt')}<p class="muted note">بدون تحميل، رابط وبس</p>${alert}<p class="muted note" style="font-size:12px">نسخة تجريبية: تأكدوا من المكان قبل تطلعون. نحفظ اسمك المستعار وتصويتك عشان تشتغل اللعبة.</p>`}}
+ default:return`${logo('hero')}<h1>خلّوا الحيرة علينا</h1><ul class="chat" aria-label="سوالف كل جلسة">${CHAT.map(t=>`<li>${t}</li>`).join('')}</ul><div class="warn" role="note"><strong>☢️ تحذير خطير ⚠️</strong><p>كلمة «بكيفكم» أو «معكم» تسبب نقص أكسجين<br>وزيادة دقات القلب لكل من يسمعها 🫀</p></div><p class="how">كلٍ تجيه خياراته، اختر اللي يعجبك وما عليك من أحد 👌</p><div class="tiles" role="group" aria-label="وش تبون تختارون؟">${Object.entries(CATS).map(([k,t])=>`<button class="tile" data-a="pick:${k}" aria-pressed="${pick==k}">${ICONS[k]}<span>${ASK[k]}</span></button>`).join('')}</div>${btn('new','جلسة جديدة','go')}${btn('joinS','عندي كود','alt')}<p class="muted note">بدون تحميل، رابط وبس</p>${alert}<p class="muted note" style="font-size:12px">نسخة تجريبية: تأكدوا من المكان قبل تطلعون. نحفظ اسمك المستعار وتصويتك عشان تشتغل اللعبة.</p>`}}
 
 const voteKey=i=>room.code+':'+room.game+':'+room.round+':'+i;
 function roomView(){
@@ -264,6 +273,35 @@ function roomView(){
  const total=Math.min(room.round?5:10,matches().length),at=Math.max(1,total-left.length+1);
  return`<div class="swipe"><div class="top">${logo('small')}<span>${num(at)} من ${num(total)}</span></div><div class="bar" aria-hidden="true"><i style="width:${at/total*100}%"></i></div><p class="center tip">${room.round?'آخر جولة: أكثر خيارات عجبتكم':'خلك أناني بالاختيار 😎'}</p>${card(S.cur)}<div class="acts"><button class="yes" data-a="yes" aria-label="تم">♥&#xFE0E;</button><button data-a="no" aria-label="لا">✕</button></div><p class="muted center" style="margin-top:14px">يمين: تم · يسار: لا</p>${leave}</div>`}
 
+// --- Sounds, made in code (no audio files). Browsers only allow them after the first tap. ---
+let ac=null,muted=false;try{muted=localStorage.getItem('yalla-mute')=='1'}catch(e){}
+const wake=()=>{try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state!='running')ac.resume()}catch(e){}};
+addEventListener('pointerdown',wake,true);addEventListener('keydown',wake,true);
+function tone(from,to,len,wait=0,vol=.12,type='sine'){const t=ac.currentTime+wait,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(from,t);o.frequency.exponentialRampToValueAtTime(to,t+len);g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(vol,t+.015);g.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+len)}
+function swoosh(){const len=.22,b=ac.createBuffer(1,ac.sampleRate*len,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.sin(Math.PI*i/d.length);const n=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();n.buffer=b;f.type='bandpass';f.frequency.setValueAtTime(400,ac.currentTime);f.frequency.exponentialRampToValueAtTime(2400,ac.currentTime+len);g.gain.value=.12;n.connect(f).connect(g).connect(ac.destination);n.start()}
+const SOUNDS={join:()=>{tone(880,880,.3,0,.09);tone(1319,1319,.4,.09,.07)},like:()=>tone(320,920,.11,0,.18),nope:()=>tone(360,140,.28),page:swoosh,win:()=>[523,659,784,1047].forEach((f,i)=>tone(f,f,.35,i*.1,.12,'triangle'))};
+function play(name){if(muted||!ac||ac.state!='running')return;try{SOUNDS[name]()}catch(e){}}
+
+const muteBtn=document.body.appendChild(document.createElement('button')),hush=document.body.appendChild(document.createElement('button'));
+muteBtn.id='mute';hush.id='hush';hush.textContent='🔊 🤫 🔇';hush.hidden=true;hush.setAttribute('aria-label','كتم الصوت');muteBtn.setAttribute('aria-label','كتم الصوت');
+function setMute(on){muted=on;try{localStorage.setItem('yalla-mute',on?'1':'0')}catch(e){}muteBtn.textContent=on?'🔇':'🔊';muteBtn.setAttribute('aria-pressed',on);if(on)hush.hidden=true}
+setMute(muted);
+muteBtn.onclick=()=>setMute(!muted);hush.onclick=()=>setMute(true);
+
+let scene=null,known=null,hinted='';
+// Called after each redraw: picks the sound for what just changed.
+function sounds(){
+ const inRoom=session&&!S.editing,now=inRoom?room&&room.status:S.screen;
+ if(!now)return;
+ if(scene&&now!==scene)play(now=='done'?'win':'page');
+ scene=now;
+ if(inRoom&&now=='lobby'){const ids=room.players.map(p=>p.id);if(known&&ids.some(i=>i!==room.me&&!known.has(i)))play('join');known=new Set(ids)}else known=null;
+ if(!(inRoom&&now=='swiping')){hush.hidden=true;return}
+ const game=room.code+room.game;
+ // The mute tip shows once, on the first question of a game.
+ if(!muted&&room.round==0&&hinted!==game&&mine().in_game){hinted=game;hush.hidden=false;setTimeout(()=>hush.hidden=true,4500)}
+}
+
 // Redraws only when something visible changed, so a card never resets while you hold it.
 function draw(){
  if(dragging)return;
@@ -274,7 +312,10 @@ function draw(){
  // Keep the keyboard on the same button or box after a redraw.
  const f=document.activeElement,at=f&&app.contains(f)?(f.id?'#'+f.id:f.dataset.a?`[data-a="${f.dataset.a}"]`:''):'';
  app.innerHTML=html;
+ const chat=app.querySelectorAll('.chat li');
+ if(chat.length){chatStart=chatStart||Date.now();const past=(Date.now()-chatStart)/1000;chat.forEach((b,i)=>b.style.animationDelay=(.6+i*.9-past)+'s')}
  if(at)app.querySelector(at)?.focus({preventScroll:true});
+ sounds();
  const c=document.getElementById('card');if(!c)return;
  if(room.status=='swiping')drag();else c.onclick=e=>{if(!e.target.closest('a'))flip()}}
 function flip(){const c=document.getElementById('card');if(!c)return;const held=c.contains(document.activeElement);c.classList.toggle('flipped');if(held)c.querySelector(c.classList.contains('flipped')?'.b button':'.f button')?.focus({preventScroll:true})}
@@ -302,6 +343,7 @@ function enter(data){preload();session={code:data.code,token:data.token};store.s
 // The next card shows straight away; the vote is sent in the background.
 async function swipe(yes){
  if(S.busy||S.cur===undefined||!room||room.status!='swiping')return;S.busy=true;
+ play(yes?'like':'nope');hush.hidden=true;
  const item=S.cur,key=voteKey(item),args={p_game:room.game,p_round:room.round,p_item:item,p_yes:yes},c=document.getElementById('card');
  if(c){c.style.transform=`translateX(${yes?130:-130}%) rotate(${yes?15:-15}deg)`;c.querySelector(yes?'.stamp.yes':'.stamp.no').style.opacity=1;c.parentElement.classList.add('moving')}
  await new Promise(r=>setTimeout(r,180));
