@@ -109,7 +109,7 @@ h3{font-size:18px;margin:18px 0 0}
 #card .b h2{margin:0}#card .b .map{min-height:44px}#card .b .hint{padding:2px 0;min-height:32px}
 .meals{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;font-size:14px}
 .meals{align-items:flex-start}.meals li.shot{flex-basis:100%;background:none;padding:0}
-.meals li{background:#ffffff1f;border-radius:12px;padding:4px 12px}.meals img{display:block;width:96px;height:96px;object-fit:cover;border-radius:8px;margin:4px auto}
+.meals li{background:#ffffff1f;border-radius:12px;padding:4px 12px}.meals img{display:block;width:84px;height:84px;object-fit:cover;border-radius:8px;margin:4px auto}
 .heart{width:96px;height:96px;border-radius:50%;background:var(--orange);color:var(--green);display:flex;align-items:center;justify-content:center;font-size:48px}
 .name{font-size:36px;font-weight:700;line-height:1.4}
 .confetti{position:relative;height:44px;flex:none}
@@ -140,10 +140,10 @@ const R=[
 ['مايسترو بيتزا','فروع كثيرة','h','بيتزا','40 إلى 120','','Maestro Pizza Riyadh']].map(([name,area,mood,line,price,extra,map])=>({name,area,mood,line,price,extra,map}));
 // Well-known or main dishes (research/famous-meals.md). No photos without the restaurant's permission.
 const MEALS=[
-[['ساندويتش دجاج حار مقلي'],['برجر لحم']],
+[['ساندويتش دجاج حار مقلي','meals/section-b.webp'],['برجر لحم']],
 [['وجبة ساين لحم','meals/sign.webp'],['وجبة ساين دجاج'],['وجبة ساين دجاج حار']],
-[['برجر واغيو كلاسيك'],['برجر دبليو بي جي'],['بيق دبليو']],
-[['كلوب ساندويتش'],['برجر لحم'],['برجر دجاج']],
+[['برجر واغيو كلاسيك'],['برجر دبليو بي جي','meals/wbj.webp'],['بيق دبليو']],
+[['كلوب ساندويتش','meals/erleens.webp'],['برجر لحم'],['برجر دجاج']],
 [['شاورما لحم'],['بروستد'],['شيش طاووق']],
 [['شاورما دجاج'],['شاورما لحم'],['عربي دجاج']],
 [['كبسة'],['مقلقل'],['مرقوق']],
