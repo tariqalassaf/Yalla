@@ -147,7 +147,19 @@ const R=[
 ['شيك شاك','سدرة، البوليفارد وغيرها','h','شاك برجر ومعه شيك 🥤','Shake Shack Riyadh','https://www.shakeshackme.com/en/menu?country=Saudi%20Arabia'],
 ['شيبوتلي Chipotle','سدرة، غرناطة','l','ركّب طلبك على كيفك 🌯','Chipotle Riyadh','https://chipotleme.com/en/'],
 ['بلنتي سلدز Plenty Sld’s','الإمام سعود، حطين','l','دلّع صحتك بدون ما تجوع 🥗','Plenty Sld\'s Riyadh','https://plentyslds.my.taker.io/menu'],
-['مايسترو بيتزا','فروع كثيرة','h','رانشي هالبينو لأهل الحار 🌶️','Maestro Pizza Riyadh','https://maestropizza.com/menu']].map(([name,area,mood,line,map,menu])=>({name,area,mood,line,map,menu}));
+['مايسترو بيتزا','فروع كثيرة','h','رانشي هالبينو لأهل الحار 🌶️','Maestro Pizza Riyadh','https://maestropizza.com/menu'],
+['Kcal كال','','l','صحي ويوصل لين بابك 🛵','Kcal Riyadh','https://restaurants.kcallife.com/ar-sa/'],
+['أولا Olla','','l','أكل يملأ البطن ويفرح القلب 💚','Olla Riyadh','https://www.instagram.com/olla.saudi/'],
+['لتس سالاد','','l','خس وقرمشة على أصولها 🥬','Lettuce Salad Riyadh','https://www.google.com/search?q=%D9%84%D8%AA%D8%B3+%D8%B3%D8%A7%D9%84%D8%A7%D8%AF+%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6+%D9%85%D9%86%D9%8A%D9%88'],
+['Very Easy','','l','سعرات محسوبة وبروتين عالي 💪','Very Easy Riyadh','https://veryeasy.sa/#menu'],
+['Caloright','','l','دايت بس ما تحس 😌','Caloright Riyadh','https://www.instagram.com/calorightsa/'],
+['SubWay','','l','ركّب سندويتشك على كيفك 🥪','Subway Riyadh','https://www.subway.sa/'],
+['تو قو سلط','','l','سلطة على السريع 🥗','Salad To Go Riyadh','https://www.instagram.com/saladtogo.sa/'],
+['Right Bite','','l','لقمة صح 👌','Right Bite Riyadh','https://rightbite.com/ar-sa/home'],
+['Earth Bowlz','','l','كل شي في بول 🥣','Earth Bowlz Riyadh','https://www.instagram.com/earth.bowlz/'],
+['Off The Earth','','l','خضار بس مو ممل 🌱','Off The Earth Riyadh','https://offtheearth.sa/'],
+['Red Box','','l','صحتك في بوكس 📦','Red Box Riyadh','https://www.instagram.com/redbox.sa/'],
+['Fit House','','l','للي راجع من النادي 🏋️','Fit House Riyadh','https://www.instagram.com/fithouseksa/']].map(([name,area,mood,line,map,menu])=>({name,area,mood,line,map,menu}));
 // Well-known or main dishes (research/famous-meals.md).
 const MEALS=[
 ['ساندويتش دجاج حار مقلي','برجر لحم'],
@@ -216,7 +228,7 @@ const meals=x=>x.meals?`<div class="menu"><h3>من منيوهم</h3><ul class="m
 const link=(url,label)=>`<a class="map" href="${url.replace(/&/g,'&amp;')}" target="_blank" rel="noopener">${label}</a>`;
 // Where the place is only matters when they are going there, not for delivery.
 const going=x=>x.map&&S.f.go=='out';
-const details=x=>`${LOGOS[x.name]?`<img class="mini" src="${LOGOS[x.name]}" alt="" draggable="false">`:''}<h2 dir="auto">${x.name}</h2>${x.about?`<p>${x.about}</p>`:x.line?`<p>${x.line}</p>`:''}${x.map?(going(x)?`<p class="where">📍 ${x.area}</p>`:''):`<p>${x.area}</p>`}${meals(x)}${x.menu?link(x.menu,'شوف المنيو'):''}${going(x)?link('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(x.map),'شوف الصور والموقع'):''}`;
+const details=x=>`${LOGOS[x.name]?`<img class="mini" src="${LOGOS[x.name]}" alt="" draggable="false">`:''}<h2 dir="auto">${x.name}</h2>${x.about?`<p>${x.about}</p>`:x.line?`<p>${x.line}</p>`:''}${x.map?(going(x)&&x.area?`<p class="where">📍 ${x.area}</p>`:''):`<p>${x.area}</p>`}${meals(x)}${x.menu?link(x.menu,'شوف المنيو'):''}${going(x)?link('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(x.map),'شوف الصور والموقع'):''}`;
 // The swipe card. No photos yet, so the top shows the line icon.
 const card=k=>{const x=DATA[S.cat][k];return`<div class="stack"><div id="card" data-k="${k}"><div class="stamp yes" aria-hidden="true">تم!</div><div class="stamp no" aria-hidden="true">لا</div><div class="f"><div class="pic">${art(x)}</div><div class="info"><h2 dir="auto">${x.name}</h2>${x.map?'':`<p>${x.area}</p>`}${x.line?`<div class="pills"><span>${x.line}</span></div>`:''}<button class="hint" data-a="flip">اضغط للتفاصيل</button></div></div><div class="b">${details(x)}<button class="hint" data-a="flip">اضغط للرجوع</button></div></div></div>`};
 
