@@ -105,9 +105,15 @@ h3{font-size:18px;margin:18px 0 0}
 .win #card{margin:20px 0 4px;min-height:300px;display:flex;flex-direction:column;text-align:center}
 .win #card .f{align-items:center;justify-content:center;gap:12px;padding:24px}
 .map{display:flex;align-items:center;justify-content:center;flex:none;min-height:48px;border-radius:14px;background:var(--light);color:var(--green);font-weight:700;text-decoration:none}
+.swipe #card.flipped{height:auto;min-height:clamp(390px,calc(100dvh - 426px),500px)}
 #card .b h2{margin:0}#card .b .map{min-height:44px}#card .b .hint{padding:2px 0;min-height:32px}
-.meals{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;font-size:14px}
-.meals li{background:#ffffff1f;border-radius:12px;padding:4px 12px}
+.mini{align-self:center;max-width:84px;max-height:56px;border-radius:10px;flex:none}
+.where{font-size:14px}
+.menu{background:#ffffff14;border-radius:16px;padding:6px 14px}
+.menu h3{margin:0;font-size:14px;color:var(--light)}
+.meals{list-style:none;margin:0;padding:0;font-size:15px}
+.meals li+li{border-top:1px solid #ffffff26}
+
 .heart{width:96px;height:96px;border-radius:50%;background:var(--orange);color:var(--green);display:flex;align-items:center;justify-content:center;font-size:48px}
 .name{font-size:36px;font-weight:700;line-height:1.4}
 .confetti{position:relative;height:44px;flex:none}
@@ -151,6 +157,21 @@ const MEALS=[
 ['سلطة تشيبوتلي كيل'],
 ['كلاسيك رانشي هالبينو','بيبروني']];
 MEALS.forEach((m,i)=>R[i].meals=m);
+// A short line about each place, from the sources in research/card-content.md.
+const ABOUT=[
+'برجر وسلايدرز من علامة سعودية',
+'برجر سعودي محبوب',
+'مطعم متخصص ببرجر الواغيو',
+'بدأ برجرهم من البيت وصار مطعم',
+'فازوا بجائزة هنقرستيشن 2026 (المنطقة الوسطى)',
+'من أشهر سلاسل الشاورما بجوائز هنقرستيشن 2026',
+'أكل نجدي على أصوله',
+'مشهورين بدجاج التندرز',
+'برجر وشيك',
+'أكل مكسيكي تركّبه على ذوقك',
+'فازوا بأفضل مطعم صحي 2026',
+'سلسلة بيتزا سعودية بدأت بالرياض'];
+ABOUT.forEach((t,i)=>R[i].about=t);
 const GO={out:'بنروح للمطعم',app:'بنطلب توصيل'},MOVIES=[
 ['العيون الساهرة','تشويق سعودي','R15'],
 ['Avengers: Doomsday','أبطال خارقين','PG15'],
@@ -184,11 +205,11 @@ const ICONS={food:svg('<path d="M11 5v13a6 6 0 0 0 12 0V5M17 5v38M37 43V5c-6 3-9
 const logo=(c='')=>`<img class="logo ${c}" src="logo.svg" alt="يلا">`;
 const num=n=>n.toLocaleString('ar-EG');
 const mapLink=x=>x.map?`<a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(x.map)}" target="_blank" rel="noopener">شوف الصور والموقع</a>`:'';
-const meals=x=>x.meals?`<ul class="meals" aria-label="أطباقهم">${x.meals.map(n=>`<li>${n}</li>`).join('')}</ul>`:'';
+const meals=x=>x.meals?`<div class="menu"><h3>من منيوهم</h3><ul class="meals">${x.meals.map(n=>`<li>${n}</li>`).join('')}</ul></div>`:'';
 const link=(url,label)=>`<a class="map" href="${url.replace(/&/g,'&amp;')}" target="_blank" rel="noopener">${label}</a>`;
 // Where the place is only matters when they are going there, not for delivery.
 const going=x=>x.map&&S.f.go=='out';
-const details=x=>`<h2 dir="auto">${x.name}</h2>${x.line?`<p>${x.line}</p>`:''}${x.map?(going(x)?`<p>${x.area}</p>`:''):`<p>${x.area}</p>`}${meals(x)}${x.menu?link(x.menu,'شوف المنيو'):''}${going(x)?link('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(x.map),'شوف الصور والموقع'):''}`;
+const details=x=>`${LOGOS[x.name]?`<img class="mini" src="${LOGOS[x.name]}" alt="" draggable="false">`:''}<h2 dir="auto">${x.name}</h2>${x.about?`<p>${x.about}</p>`:x.line?`<p>${x.line}</p>`:''}${x.map?(going(x)?`<p class="where">📍 ${x.area}</p>`:''):`<p>${x.area}</p>`}${meals(x)}${x.menu?link(x.menu,'شوف المنيو'):''}${going(x)?link('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(x.map),'شوف الصور والموقع'):''}`;
 // The swipe card. No photos yet, so the top shows the line icon.
 const card=k=>{const x=DATA[S.cat][k];return`<div class="stack"><div id="card" data-k="${k}"><div class="stamp yes" aria-hidden="true">تم!</div><div class="stamp no" aria-hidden="true">لا</div><div class="f"><div class="pic">${art(x)}</div><div class="info"><h2 dir="auto">${x.name}</h2>${x.map?'':`<p>${x.area}</p>`}${x.line?`<div class="pills"><span>${x.line}</span></div>`:''}<button class="hint" data-a="flip">اضغط للتفاصيل</button></div></div><div class="b">${details(x)}<button class="hint" data-a="flip">اضغط للرجوع</button></div></div></div>`};
 
