@@ -206,8 +206,153 @@ const ACTS=[
 ['SuperPark','حياة مول','ألعاب داخلية'],
 ['بوليفارد وورلد','موسم الرياض',''],
 ['كشتة بر','فكرة عامة، مو مكان محدد','']].map(([name,area,line])=>({name,area,line}));
+// Tariq's long list of healthy places (research/healthy-long-list.md): delivery only, not checked one by one.
+R.push(...`
+ميز للجمعات Big Meez
+أندر 500 UNDER500
+دايت سنتر Diet Center
+سالاتا ليشو Salata Licious
+بشرى بوكي Bushra Poke
+مورفي بوكس Murvey Box
+سالدي Saldy
+مالاما Malama
+أمازوناس 4 يو Amazonas4U
+باو PAO
+ايرون هاوس كافيه Iron House Cafe
+ول هيلث Well Health
+أباتاي Appetie
+أرورا Aurora
+ليتشي Lychee
+ماد ماسلز Mad Muscles
+بوكاي Pokai
+كيل و جرام Kale O Gram
+بوكي مي Poke Me
+دير بوك Dear Poke
+همبلي Humbly
+قيمي سلاد Gimme (Summer Salad)
+اقيا AGIA
+ابرامو Epramo
+فيلز جوس بار & كيتشن feels juice bar & kitchen
+مالتي سالاد Multi Salad
+كيب فت Keep Fit
+ليمون جراس Lemongrass
+صني & سايد Sunny & Side
+بار الأطباق الصحية The Healthy Bowl Bar
+نوري Nouri
+رايس بار The Rice Bar
+ذا هيلثي بار The Healthy Bar
+ذا هيلثي إيدت The Healthy Edit
+هيلثي 966 Healthy 966
+فيبر Fibr
+اومل ايج Oml Egg
+صحي ورشيق Healthy & Lean
+ذا لايت سايد The Light Side
+عالم البيض Everything Egg
+باول باي Bowl Bae
+جرين كونتر Green Counter
+هيلثي إيتس Healthy Eats
+ويل بول Well Bowl
+صحة Sohha
+إيج سوسايتي Egg Society
+هوت بول Hot Bowl
+ديه بو باي روزماري D'eau by Rosemary
+هيلث روتد Health Rooted
+أطباق العافية Wellness Bowl
+هيلثي استيشن Healthy Station
+ذا قود بول The Good Bowl
+سلاط لوف Salad Luv
+هيلثي فل Healthful
+سيدليغ سالاد Seedling Salad
+ذا جاردن بار The Garden Bar
+دو ساندويش Doe Sandwich
+سوب اند كو Soup & Co
+سالاد اند كو Salad & Co
+فيجان اند كو Vegan & Co
+كيتو اند كو Keto & Co
+ذا هولسوم بينج Wholesome Binge
+ليتس بوكي ان Let's Poke IN
+بوكي اند كو Poke And Co
+افو اند كو Avo and Co
+اساي اند كو Acai and Co
+باول سلطة BWL Salads
+ذا فريش باول سلطة The Fresh Bowl Salad
+ذا غرين هاوس The Green House
+هيلثي اند كو Healthy & Co
+مكسد على مزاجك Mxd
+ليتس اساي Lets-Acai
+كالكول ايت CalculeEat
+ترايننغ داي Training Day
+برافو افوكادو Bravo Avocado
+اساي جامبوري Acai Jamboree
+افوردابولز Affordabowls
+ويلد بربل اساي Wild Purple Acai
+بار راو الصحي Raw health bar
+ديلي ديشز Daily Dishes
+يوجي Yogi
+ألتو Alto
+بيس بروتين بار Base Protein bars
+السلطة الشهية Delicious Salad
+سلادي Saladil
+بوكي بار Poke Bar
+كالو CALO
+سول SOUL
+لفت LFT
+فت فور ليس Fit4less
+سيسامي Sesame
+كريت سالاد Crate Salad
+آساي Acai
+كيفمان فود Caveman Food
+ايتو كيتو Eato Keto
+روكي سلط Rocky Salad
+تري هاوس Treehouse
+سلد بار SLD BAR
+سالادينو Saladino
+عالم السلطة Salad World
+سلطة لتس جرين Let's Green salad
+نمو Numo
+ذا اتش بوكس The H Box
+مطعم طاهي العليا Chef For Healthy Food
+ذا كيتو هاوس The Keto House
+بي هالثي ر Be Healthy R
+سالاتا Salata
+هيلثي يو Healthy U
+بول فيكس Bowl Fix
+بوغا سوبر فودس Boga Super Foods
+مافو Mavo
+قرين داي Greenday
+تونك TONIC DIGEST by SHABABIK
+كالوري ان ان Calorie In In
+جرينري Greenery
+فرساي سلاد Versai Salad
+رايت كالوريز Right Calories
+جست سلط Just Salad
+دايتري ماس Dietary Mass
+ليت Lett
+أفضل السلطات Best Salads
+فت بوكس Fit Box
+سلطة اللولو Lulu Salad
+سبس اند مور Subs And More
+اساي ياي Acai Yay R
+بولس اند رابس Bowls And Wraps
+طماطة Tumatah
+فت سبوت FitSpot
+توب هلثي Top Healthy
+قرين بار Green bar
+بلنسد Blncd
+سالادز Saladz
+دايت كوتش Diet Coach
+فود فتنس Food Fitness
+ايكو دايت Eco diet
+السعرات الذهبية Golden Calories
+كيتو كير KETO CARE
+سوبر فت Super Fit
+اكتف دي Active Day
+وجبة الحمية Dietty Meal
+`.trim().split('\n').map(name=>({name,area:'',mood:'l',line:'',map:name,app:true,menu:'https://www.google.com/search?q='+encodeURIComponent(name+' منيو')})));
 const NO_DELIVERY=[R.find(r=>r.map.startsWith('Chipotle')).name];
-const matches=()=>DATA[S.cat].map((_,i)=>i).filter(i=>S.cat!='food'||(S.f.vibe=='all'||R[i].mood==S.f.vibe)&&!(S.f.go=='app'&&NO_DELIVERY.includes(R[i].name)));
+const matches=()=>DATA[S.cat].map((_,i)=>i).filter(i=>S.cat!='food'||(S.f.vibe=='all'||R[i].mood==S.f.vibe)&&!(S.f.go=='app'?NO_DELIVERY.includes(R[i].name):R[i].app));
+// A game gets at most 12 healthy places, picked at random. The host saves them in the session, so everyone sees the same ones.
+const HEALTHY=12,deal=ids=>{if(S.cat!='food')return ids;const light=ids.filter(i=>R[i].mood=='l');for(let i=light.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[light[i],light[j]]=[light[j],light[i]]}return ids.filter(i=>R[i].mood!='l').concat(light.slice(0,HEALTHY))};
 const chips=(key,title,o)=>`<p class="label">${title}</p><div class="chips" role="group" aria-label="${title}">${Object.entries(o).map(([k,t])=>`<button data-a="set:${key}:${k}" aria-pressed="${S.f[key]==k}">${t}</button>`).join('')}</div>`;
 const VIBES={l:'خفيف/صحي',h:'تدسيم',all:'عادي ما تفرق'};
 const btn=(a,t,c='')=>`<button class="${c}" data-a="${a}">${t}</button>`;
@@ -365,7 +510,7 @@ async function swipe(yes){
  const s=session;
  try{const v=++version,state=await rpc('cast_vote',{p_code:s.code,p_token:s.token,...args});if(s===session&&v===version)apply(state)}
  catch(e){voted.delete(key);if(s===session){last='';fail(e)}}}
-const setup=()=>({p_cat:S.cat,p_city:S.city||'',p_filters:S.f,p_items:matches()});
+const setup=()=>({p_cat:S.cat,p_city:S.city||'',p_filters:S.f,p_items:deal(matches())});
 async function save(){
  if(S.busy)return;S.busy=true;
  try{
