@@ -38,6 +38,7 @@ input{width:100%;height:64px;background:#fff;border:2px solid var(--faded);borde
 .logo.small{width:90px}.logo.hero{width:150px}
 .tiles{display:flex;flex-direction:column;gap:10px;margin:0;padding:8px 0 16px}
 .float{position:fixed;inset:0;max-width:430px;margin:0 auto;list-style:none;padding:0;overflow:hidden;pointer-events:none;z-index:4}
+.float.soft{opacity:.6}
 .float li{position:absolute;width:var(--s);height:var(--s);animation:bx var(--x) var(--dx) infinite alternate linear,by var(--y) var(--dy) infinite alternate linear}
 .float span{display:flex;align-items:center;justify-content:center;width:100%;height:100%;border-radius:50%;padding:8px;text-align:center;line-height:1.45;font-weight:700;font-size:max(12px,calc(var(--s) / 7.8));background:#ffffffb8;box-shadow:0 6px 18px #0f3d2e1f;animation:pop .6s var(--at) both}
 .float li:nth-child(even) span{background:#b7e4a8b8}
@@ -396,12 +397,12 @@ let S={screen:'home'},pick='food',session=null,room=null,last='',version=0,offli
 const mine=()=>room.players.find(p=>p.id===room.me);
 const isHost=()=>mine().host;
 
-// The group-chat lines: round bubbles that float over the first screen, a new one every 7.5 seconds.
+// The group-chat lines: round bubbles that float over every screen, a new one every 5 seconds.
 const CHAT=['وش ناكل','بكيفكم','وين نروح','دقيقة بشوف تيكتوك','خل نطلع','معقولة يعني الرياض ما فيها أماكن؟؟','خل نغير مطعم'];
 // Sizes differ, and each bubble starts somewhere else and moves at its own speed. Taps go through them.
-const bubbles=document.body.appendChild(Object.assign(document.createElement('ul'),{className:'float',hidden:true}));
+const bubbles=document.body.appendChild(Object.assign(document.createElement('ul'),{className:'float'}));
 bubbles.setAttribute('aria-label','سوالف كل جلسة');
-bubbles.innerHTML=CHAT.map((t,i)=>{const s=[88,70,80,104,74,122,92][i],x=17+i*3,y=23+(i*5)%13,at=[.15,.8,.35,.65,.05,.5,.9][i];return`<li style="--s:${s}px;--x:${x}s;--y:${y}s;--dx:${-x*at}s;--dy:${-y*((at+.4)%1)}s;--at:${.8+i*7.5}s;left:${at*70}%;top:${8+i*11}%"><span>${t}</span></li>`}).join('');
+bubbles.innerHTML=CHAT.map((t,i)=>{const s=[88,70,80,104,74,122,92][i],x=17+i*3,y=23+(i*5)%13,at=[.15,.8,.35,.65,.05,.5,.9][i];return`<li style="--s:${s}px;--x:${x}s;--y:${y}s;--dx:${-x*at}s;--dy:${-y*((at+.4)%1)}s;--at:${.8+i*5}s;left:${at*70}%;top:${8+i*11}%"><span>${t}</span></li>`}).join('');
 // The explanation page shows once, on the first visit.
 const STEPS=['سو جلسة وأرسل الرابط لأصحابك 🔗','كل واحد بتجيه اختيارات مختلفة، اختر اللي تبيه وما عليك من أحد، محد يشوف وش اخترت 🤫','يعجبك؟ اسحب يمين ❤️ ما ودك؟ اسحب يسار 👋','أول ما تتفقون على شي بيطلع لك الاختيار الفايز 🎉 وخلصنا من «مدري، بكيفكم» 😮‍💨'];
 let intro=true;try{intro=!localStorage.getItem('yalla-intro')}catch(e){}
@@ -481,7 +482,8 @@ function draw(){
  // Keep the keyboard on the same button or box after a redraw.
  const f=document.activeElement,at=f&&app.contains(f)?(f.id?'#'+f.id:f.dataset.a?`[data-a="${f.dataset.a}"]`:''):'';
  app.innerHTML=html;
- bubbles.hidden=!app.querySelector('.tiles');
+ // They stay on every page, fainter past the first one so the cards are easy to read.
+ bubbles.classList.toggle('soft',!app.querySelector('.tiles'));
  if(at)app.querySelector(at)?.focus({preventScroll:true});
  sounds();
  const c=document.getElementById('card');if(!c)return;
