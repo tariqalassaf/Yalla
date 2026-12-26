@@ -49,7 +49,8 @@ input{width:100%;height:64px;background:#fff;border:2px solid var(--faded);borde
 .warn{background:var(--pale);border:2px solid var(--orange);border-radius:18px;overflow:hidden;margin-top:12px;text-align:center}
 .warn::before{content:'';display:block;height:10px;background:repeating-linear-gradient(45deg,var(--orange) 0 10px,var(--green) 10px 20px)}
 .warn strong{display:block;font-size:19px;margin-top:6px}.warn p{font-size:14px;font-weight:600;padding:2px 10px 10px}
-.steps{list-style:none;padding:0;margin:8px 0}.steps li{display:flex;gap:12px;background:#fff;border-radius:18px;padding:10px 14px;margin-top:8px;font-weight:600;font-size:15px;box-shadow:0 8px 20px #0f3d2e0f}
+.welcome{margin:auto 0;text-align:center}.welcome h1{font-size:38px;line-height:1.35;margin:18px 0 6px}.welcome>p{font-size:17px;font-weight:600}
+.steps{list-style:none;padding:0;margin:26px 0 12px;display:flex;gap:8px}.steps li{flex:1;font-size:12px;font-weight:600;line-height:1.6}.steps b{display:flex;width:26px;height:26px;margin:0 auto 6px;border-radius:50%;background:var(--light);align-items:center;justify-content:center}
 .how{margin-top:auto;padding-top:12px;text-align:center;font-size:14px;font-weight:600}
 .tile{width:100%;min-height:68px;border-radius:22px;background:#fff;display:flex;align-items:center;gap:16px;padding:10px 20px;font-size:19px;text-align:start;box-shadow:0 10px 24px #0f3d2e14}
 .tile svg{flex:none;width:36px;height:36px;color:var(--green2)}
@@ -403,12 +404,12 @@ const CHAT=['وش ناكل','بكيفكم','وين نروح','دقيقة بشو�
 const bubbles=document.body.appendChild(Object.assign(document.createElement('ul'),{className:'float'}));
 bubbles.setAttribute('aria-label','سوالف كل جلسة');
 bubbles.innerHTML=CHAT.map((t,i)=>{const s=[88,70,80,104,74,122,92][i],x=17+i*3,y=23+(i*5)%13,at=[.15,.8,.35,.65,.05,.5,.9][i];return`<li style="--s:${s}px;--x:${x}s;--y:${y}s;--dx:${-x*at}s;--dy:${-y*((at+.4)%1)}s;--at:${.8+i*5}s;left:${at*70}%;top:${8+i*11}%"><span>${t}</span></li>`}).join('');
-// The explanation page shows once, on the first visit.
-const STEPS=['سو جلسة وأرسل الرابط لأصحابك 🔗','كل واحد بتجيه اختيارات مختلفة، اختر اللي تبيه وما عليك من أحد، محد يشوف وش اخترت 🤫','يعجبك؟ اسحب يمين ❤️ ما ودك؟ اسحب يسار 👋','أول ما تتفقون على شي بيطلع لك الاختيار الفايز 🎉 وخلصنا من «مدري، بكيفكم» 😮‍💨'];
+// The welcome page shows once, on the first visit.
+const STEPS=['أرسل الرمز لأصحابك','كل واحد يسحب','تتفقون ويطلع الفايز 🎉'];
 let intro=true;try{intro=!localStorage.getItem('yalla-intro')}catch(e){}
 function view(){
  if(session&&!S.editing){if(!room)return`${logo('small')}<h2>لحظة…</h2>${offline?'<p class="net">الاتصال ضعيف، نحاول مرة ثانية</p>':''}<div class="bottom">${btn('leave','رجوع','alt')}</div>`;return(offline?'<p class="net">الاتصال ضعيف، نحاول نرجع</p>':'')+roomView()}
- if(!session&&intro)return`${logo('small')}<h2>وش سالفة يلّا؟ 🤔</h2><ol class="steps">${STEPS.map((t,i)=>`<li><span aria-hidden="true">${i+1}️⃣</span><span>${t}</span></li>`).join('')}</ol><p class="center muted">بدون تحميل وبدون تسجيل 😎</p><div class="bottom">${btn('intro','يلّا نبدأ','go')}${btn('intro','تخطي','link')}</div>`;
+ if(!session&&intro)return`<div class="welcome">${logo('small')}<h1>خلّوا الحيرة علينا</h1><p>سو جلسة أو ادخل وابدأ اسحب</p>${btn('start-new','سو جلسة','go')}${btn('start-join','ادخل جلسة','alt')}<ol class="steps">${STEPS.map((t,i)=>`<li><b aria-hidden="true">${num(i+1)}</b>${t}</li>`).join('')}</ol><p class="muted note">بدون تحميل وبدون تسجيل</p></div>`;
  const alert=`<p role="alert">${S.err||''}</p>`;
  switch(S.screen){
  case'new':case'joinS':return`${btn('home','→ رجوع','back')}${logo('small')}<h2>${S.screen=='new'?'ارحب/ي':'دخول الجلسة'}</h2>${S.screen=='joinS'?`<input id="code" maxlength="5" placeholder="كود الجلسة" aria-label="كود الجلسة" value="${esc(S.code||'')}" autocapitalize="characters" autocomplete="off">`:''}<input id="nick" maxlength="14" placeholder="اسمك طال عمرك؟" aria-label="اسمك" value="${esc(S.name||'')}">${alert}<div class="bottom">${btn(S.screen=='new'?'create':'join','يلا','go')}</div>`;
@@ -536,11 +537,11 @@ async function act(a){
  else if(k=='new'||k=='joinS')S.screen=k;
  else if(k=='cities')S.screen='city';
  else if(k=='flip')return flip();
- else if(k=='intro'){intro=false;try{localStorage.setItem('yalla-intro','1')}catch(e){}}
+ else if(k=='start-new'||k=='start-join'){intro=false;try{localStorage.setItem('yalla-intro','1')}catch(e){}S.screen=k=='start-new'?'new':'joinS';S.askCat=k=='start-new'}
  else if(k=='yes'||k=='no')return swipe(k=='yes');
  else if(k=='create'||k=='join'){
   const name=document.getElementById('nick').value.trim();
-  if(k=='create'){if(!name){S.err='اكتب اسمك أول.'}else{S.name=name;return choose(pick)}}
+  if(k=='create'){if(!name){S.err='اكتب اسمك أول.'}else{S.name=name;if(!S.askCat)return choose(pick);S.screen='cats'}}
   else{const code=document.getElementById('code').value.trim().toUpperCase();S.code=code;
    if(!name||code.length!=5)S.err='اكتب الكود (٥ خانات) واسمك.';
    else{if(S.busy)return;S.busy=true;try{return await enter(await rpc('join_room',{p_code:code,p_name:name}))}catch(e){S.err=msg(e);S.busy=false}}}}
